@@ -249,6 +249,23 @@
       95% { transform: scaleY(.08); }
     }
 
+    .gcard { background: #fff; border-radius: 18px; border-left: 6px solid #FF7B54; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(27,42,65,.07); }
+    .gcard.ice { border-left-color: #9FD3E8; }
+    .gcard h3 { font-size: 18px; margin-bottom: 4px; }
+    .gformula { display: inline-block; background: #EAF5FA; border-radius: 10px; padding: 5px 10px; font-weight: 800; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+    .gline { display: flex; gap: 10px; margin-top: 8px; font-size: 16px; line-height: 1.45; }
+    .gtag { flex: 0 0 112px; font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5A6B82; padding-top: 2px; }
+    .gex { background: #FFF3E9; border-radius: 10px; padding: 9px 10px; }
+    .gex .gtag { color: #C25A33; }
+    .gchain { background: #CFE9F4; border-radius: 18px; padding: 13px 15px; margin-bottom: 14px; font-size: 15px; line-height: 1.5; }
+    .gchain .steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .gchain .step { background: #FFF9F2; border-radius: 9px; padding: 4px 9px; font-weight: 800; font-size: 13.5px; }
+    .gchain .arr { color: #FF7B54; font-weight: 900; }
+    .gtips { background: #E7F3EA; border-radius: 18px; padding: 13px 15px; }
+    .gtips h3 { margin-bottom: 6px; }
+    .gtips li { margin-left: 18px; font-size: 15.5px; line-height: 1.55; }
+    @media (max-width: 540px) { .gline { flex-direction: column; gap: 2px; } .gtag { flex: none; } }
+
     .mampf {
       position: absolute;
       top: 28%;
@@ -1213,6 +1230,7 @@
               ${tile(`Mündlich üben`, `Antworten laut sprechen`, `oral`, state.progress.oral.length, ORAL.length)}
             </div>
             <div class="quiet-row">
+              <button class="secondary" onclick="renderGuide()">Formel-Guide</button>
               <button class="secondary" onclick="renderCheat()">Spickzettel</button>
               <button class="ghost" onclick="showLetter(${level.index + 1})">Brief nochmal lesen</button>
             </div>
@@ -1589,6 +1607,50 @@
         <div class="table-wrap"><table><thead><tr><th>Block</th><th>Frage</th><th>Lösung</th><th>Rechenweg</th></tr></thead><tbody>${calcRows}</tbody></table></div>
         <h3>Rechtsformen-Korrekturtabelle</h3>
         <div class="table-wrap"><table><thead><tr><th>Aussage</th><th>Wertung</th><th>Korrektur / Hinweis</th></tr></thead><tbody>${lawRows}</tbody></table></div>
+      `, false);
+    }
+
+    const GUIDE = [
+      { term: `1 · Ø Lagerbestand — Jahresinventur`, formula: `(Anfangsbestand + Endbestand) ÷ 2`, why: `Wie viel liegt übers Jahr <b>im Schnitt</b> im Lager? Du hast nur zwei „Fotos": eins vom 1. Januar, eins vom 31. Dezember. Der Durchschnitt ist die Mitte zwischen beiden.`, bridge: `<b>„Zwei Fotos → Mitte."</b> Anfang plus Ende, halbe-halbe.`, exTag: `🍟 Fry High`, ex: `Am 1.1. liegen <b>120 Tüten</b> Käse&amp;Zwiebel-Gewürz im Regal, am 31.12. noch <b>80</b>. Ø Lagerbestand = (120 + 80) ÷ 2 = <b>100 Tüten</b>.` },
+      { term: `2 · Ø Lagerbestand — Quartalsinventur`, formula: `(Anfangsbestand + 4 Quartalsendbestände) ÷ 5`, why: `Vier „Fotos" mehr übers Jahr verteilt — das Bild wird genauer, weil Schwankungen zwischendurch mitzählen.`, bridge: `<b>„Der Teiler ist immer die Anzahl deiner Zahlen."</b> 1 Anfang + 4 Quartale = 5 Zahlen → ÷ 5. Nie auswendig lernen — Zahlen zählen!`, exTag: `🧵 Green Stitches`, ex: `Hoodie-Lager am Jahresanfang plus die vier Quartalsenden zählen: 5 Werte aufschreiben, addieren, durch 5.` },
+      { term: `3 · Ø Lagerbestand — Monatsinventur`, formula: `(Anfangsbestand + 12 Monatsendbestände) ÷ 13`, why: `13 „Fotos" vom Lager — die genaueste der drei Varianten. In Prüfungsaufgaben erkennst du sie sofort an der langen Monatstabelle.`, bridge: `<b>„1 + 12 = 13 → durch 13."</b> Gleiche Regel wie oben: Teiler = Anzahl der Werte.`, exTag: `🧵 Green Stitches`, ex: `Anfangsbestand <b>110 Hoodies</b>, die 12 Monatsendwerte ergeben zusammen <b>1.190</b>. Also: (110 + 1.190) ÷ 13 = 1.300 ÷ 13 = <b>100 Hoodies</b> im Schnitt. <i>(Genau dieses Muster ist Aufgabe 4, Produkt 2!)</i>` },
+      { term: `4 · Umschlagshäufigkeit`, formula: `Jahresabsatz (bzw. Wareneinsatz) ÷ Ø Lagerbestand`, why: `Wie oft im Jahr verkaufst du dein komplettes Lager einmal durch? Die „Drehzahl" des Lagers. Hohe Zahl = Ware liegt kurz = wenig Geld gebunden = <b>gut</b>.`, bridge: `<b>„Verkauft durch vorrätig."</b> Was rausging (oben) geteilt durch das, was rumlag (unten).`, exTag: `🍟 Fry High`, ex: `<b>900 Tüten</b> Gewürz im Jahr verkauft, im Schnitt <b>100</b> im Regal → 900 ÷ 100 = <b>UH 9</b>. Das Regal wurde neunmal komplett leergekauft und neu gefüllt.` },
+      { term: `5 · Ø Lagerdauer`, formula: `360 ÷ Umschlagshäufigkeit`, why: `So viele Tage wartet ein Teil im Schnitt auf seinen Käufer. Achtung Prüfungs-Reflex: das kaufmännische Jahr hat <b>360 Tage</b>, nie 365!`, bridge: `<b>„360 durch die Drehzahl."</b> UH und Lagerdauer sind eine Wippe: dreht das Lager öfter, liegt die Ware kürzer.`, exTag: `🍟 Fry High`, ex: `UH 9 → 360 ÷ 9 = <b>40 Tage</b>. Eine Gewürztüte wartet im Schnitt 40 Tage im Regal, bis jemand sie mitnimmt.` },
+      { term: `6 · Lagerzinssatz`, formula: `Marktzinssatz × Ø Lagerdauer ÷ 360`, why: `Das Geld im Lager ist eingefroren — auf dem Konto würde es Zinsen bringen. Der Jahreszins wird auf die Liegezeit heruntergerechnet.`, bridge: `<b>„Jahreszins mal Jahresanteil."</b> Lagerdauer ÷ 360 ist der Anteil am Jahr — mal den Marktzins.`, exTag: `🧵 Green Stitches`, ex: `Marktzins <b>6 %</b>, die Hoodies liegen <b>60 Tage</b> → 6 × 60 ÷ 360 = <b>1 %</b> Lagerzinssatz.` },
+      { term: `7 · Lagerzinsen`, formula: `Ø Lagerbestand (in €) × Lagerzinssatz ÷ 100`, why: `Dasselbe in echtem Geld: Was kostet es konkret, dass das Kapital im Lager schlummert statt zu arbeiten?`, bridge: `<b>„Erst Prozent, dann Portemonnaie."</b> Erst den Satz ausrechnen, dann in Euro — und Prozent heißt: ÷ 100.`, exTag: `🧵 Green Stitches`, ex: `Hoodie-Lager im Wert von <b>10.000 €</b>, Lagerzinssatz <b>1 %</b> → 10.000 × 1 ÷ 100 = <b>100 €</b>. Hundert Euro nur fürs Liegenlassen — deshalb will man kleine Lager und schnellen Umschlag.` },
+      { term: `8 · Meldebestand (Signalzahl)`, formula: `Mindestbestand + Ø-Tagesverbrauch × Ø-Lieferzeit`, why: `Bei welchem Bestand musst du <b>bestellen</b>, damit der Vorrat reicht, bis der Nachschub da ist — ohne die Notreserve anzugreifen?`, bridge: `<b>„Reserve + was du verbrauchst, während der LKW fährt."</b>`, exTag: `🍟 Fry High`, ex: `<b>30 Tüten</b> eiserne Reserve, <b>10 Tüten</b> gehen pro Tag raus, der Lieferant braucht <b>5 Tage</b> → 30 + 10 × 5 = <b>80</b>. Sobald nur noch 80 Tüten da sind: Bestellung raus! <i>Prüfungs-Klassiker aus deinem Blatt: 150 + 30 × 15 = 600 Stück.</i>` },
+      { term: `9 · Mindestbestand (eiserner Bestand)`, formula: `festgelegte Notreserve — keine Rechnung`, why: `Die Reserve für Notfälle: Lieferung verspätet sich, plötzlich kaufen alle wie verrückt. Wird im Normalbetrieb <b>nie</b> angetastet.`, bridge: `<b>„Eisern = anfassen verboten."</b>`, exTag: `🧵 Green Stitches`, ex: `Der Container aus Istanbul hängt eine Woche länger im Zoll? Die eiserne Reserve überbrückt das — kein leeres Regal, kein verlorener Verkauf.` },
+      { term: `10 · Höchstbestand`, formula: `festgelegte Obergrenze — keine Rechnung`, why: `Mehr als diese Menge soll nie im Lager liegen — wegen Platz, gebundenem Geld oder Haltbarkeit.`, bridge: `<b>„Deckel drauf."</b> Mehr Platz, Geld oder Frische gibt es nicht.`, exTag: `🍟 Fry High`, ex: `Frische Kartoffeln in rauen Mengen bestellen klingt nach Mengenrabatt — bis die Hälfte gammelt. Der Höchstbestand ist die Vernunftgrenze.` }
+    ];
+
+    function renderGuide() {
+      view = `guide`;
+      clearOralTimer();
+      layout(`Formel-Guide`, `
+        <div class="gchain">
+          <b>Das große Bild — alles hängt an einer Kette:</b>
+          <div class="steps"><span class="step">Ø Lagerbestand</span><span class="arr">→</span><span class="step">Umschlagshäufigkeit</span><span class="arr">→</span><span class="step">Ø Lagerdauer</span><span class="arr">→</span><span class="step">Lagerzinssatz</span><span class="arr">→</span><span class="step">Lagerzinsen</span></div>
+          Jede Kennzahl baut auf der vorherigen auf. Ist die erste falsch, sind alle danach falsch — deshalb in der Prüfung immer den Rechenweg mitsprechen.
+        </div>
+        ${GUIDE.map((g, i) => `
+          <div class="gcard${i % 2 ? ` ice` : ``}">
+            <h3>${g.term}</h3>
+            <span class="gformula">${g.formula}</span>
+            <div class="gline"><span class="gtag">Was heißt das?</span><span>${g.why}</span></div>
+            <div class="gline"><span class="gtag">🧠 Eselsbrücke</span><span>${g.bridge}</span></div>
+            <div class="gline gex"><span class="gtag">${g.exTag}</span><span>${g.ex}</span></div>
+          </div>
+        `).join(``)}
+        <div class="gtips">
+          <h3>🎤 Für die mündliche Prüfung</h3>
+          <ul>
+            <li><b>Jede Formel in einem Satz erklären können</b> — nicht nur aufsagen. „Die Umschlagshäufigkeit zeigt, wie oft sich das Lager im Jahr dreht."</li>
+            <li><b>360-Tage-Reflex:</b> kaufmännisches Jahr = 360 Tage. Sag es aktiv dazu, das gibt Punkte.</li>
+            <li><b>Teiler = Anzahl der Werte</b> (2, 5 oder 13). Damit kann dich keine Inventur-Variante überraschen.</li>
+            <li><b>Einheit immer mitsprechen:</b> Stück, Tage, %, € — eine nackte Zahl ist nur die halbe Antwort.</li>
+            <li><b>Bewerten können:</b> hohe Umschlagshäufigkeit gut, lange Lagerdauer teuer. Maßnahmen: kleinere und häufigere Bestellungen, bessere Absatzplanung, Ladenhüter raus.</li>
+          </ul>
+        </div>
       `, false);
     }
 
