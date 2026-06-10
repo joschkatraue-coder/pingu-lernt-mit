@@ -420,12 +420,71 @@
     }
 
     .given {
-      padding: 14px;
-      border-radius: 18px;
+      padding: 16px;
+      border-radius: 20px;
       background: var(--ice);
       font-size: 16px;
-      line-height: 1.38;
+      line-height: 1.45;
       margin-bottom: 16px;
+    }
+
+    .given-title,
+    .eyebrow {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .given-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .given-row {
+      display: grid;
+      grid-template-columns: minmax(132px, .9fr) minmax(0, 1.4fr);
+      gap: 12px;
+      align-items: start;
+      min-height: 28px;
+      font-size: 16px;
+    }
+
+    .given-label {
+      color: var(--muted);
+      font-weight: 760;
+    }
+
+    .given-value,
+    .month-value {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 3px;
+    }
+
+    .month-cell {
+      min-width: 0;
+      padding: 8px 7px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .62);
+      text-align: center;
+    }
+
+    .month-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.1;
     }
 
     .question {
@@ -453,6 +512,12 @@
       margin-top: 8px;
       color: var(--muted);
       font-weight: 760;
+    }
+
+    .work-line {
+      display: block;
+      margin-top: 6px;
+      line-height: 1.35;
     }
 
     .choice-list {
@@ -656,6 +721,12 @@
       .brand span:last-child { display: none; }
       .stats { justify-content: flex-end; }
       .pill { font-size: 14px; padding: 6px 10px; }
+      .given-row { grid-template-columns: minmax(118px, .85fr) minmax(0, 1.25fr); }
+    }
+
+    @media (max-width: 520px) {
+      .given-row { grid-template-columns: 1fr; gap: 2px; }
+      .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (orientation: landscape) and (max-height: 820px) {
@@ -764,11 +835,11 @@
     };
 
     const LEVELS = [
-      { min: 0, name: `Hungrig`, next: 12, bodyW: 92, bodyH: 172, bellyW: 44, bellyH: 94, cheek: 0, smile: `M116 170 Q128 162 140 170`, eye: `open`, scarf: 154, crown: false, hearts: false },
-      { min: 12, name: `Angefüttert`, next: 30, bodyW: 116, bodyH: 174, bellyW: 64, bellyH: 106, cheek: .55, smile: `M114 166 Q128 176 142 166`, eye: `open`, scarf: 154, crown: false, hearts: false },
-      { min: 30, name: `Rundlich`, next: 55, bodyW: 142, bodyH: 176, bellyW: 88, bellyH: 120, cheek: .8, smile: `M112 164 Q128 181 144 164`, eye: `open`, scarf: 154, crown: false, hearts: false },
-      { min: 55, name: `Kugelrund`, next: 85, bodyW: 166, bodyH: 176, bellyW: 112, bellyH: 130, cheek: 1, smile: `M114 166 Q128 184 142 166`, eye: `happy`, scarf: 154, crown: false, hearts: false },
-      { min: 85, name: `Maximal süß`, next: null, bodyW: 176, bodyH: 176, bellyW: 122, bellyH: 136, cheek: 1, smile: `M112 164 Q128 186 144 164`, eye: `sparkle`, scarf: 154, crown: true, hearts: true }
+      { min: 0, name: `Hungrig`, next: 12, bodyW: 92, bodyH: 172, bellyW: 44, bellyH: 94, cheek: .35, smile: `M117 152 Q128 145 139 152`, eye: `open`, scarf: 166, crown: false, hearts: false },
+      { min: 12, name: `Angefüttert`, next: 30, bodyW: 116, bodyH: 174, bellyW: 64, bellyH: 106, cheek: .55, smile: `M117 149 Q128 155 139 149`, eye: `open`, scarf: 166, crown: false, hearts: false },
+      { min: 30, name: `Rundlich`, next: 55, bodyW: 142, bodyH: 176, bellyW: 88, bellyH: 120, cheek: .8, smile: `M115 148 Q128 157 141 148`, eye: `open`, scarf: 166, crown: false, hearts: false },
+      { min: 55, name: `Kugelrund`, next: 85, bodyW: 166, bodyH: 176, bellyW: 112, bellyH: 130, cheek: 1, smile: `M114 147 Q128 158 142 147`, eye: `happy`, scarf: 166, crown: false, hearts: false },
+      { min: 85, name: `Maximal süß`, next: null, bodyW: 176, bodyH: 176, bellyW: 122, bellyH: 136, cheek: 1, smile: `M113 146 Q128 159 143 146`, eye: `sparkle`, scarf: 166, crown: true, hearts: true }
     ];
 
     const FORMULAS = [
@@ -847,6 +918,99 @@
       { id: `a4p3lz`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `LZS Produkt 3?`, answerText: `0,42 %`, values: [0.42], work: `6 % × 25 ÷ 360` },
       { id: `a4p3z`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `Lagerzinsen Produkt 3?`, answerText: `5,44 €`, values: [5.44], work: `1.305,00 € × 0,42 % ÷ 100` }
     ];
+
+    const MONTHS = [`Jan`, `Feb`, `Mär`, `Apr`, `Mai`, `Jun`, `Jul`, `Aug`, `Sep`, `Okt`, `Nov`, `Dez`];
+
+    CALC_TASKS.forEach(task => {
+      task.formula = task.type === `mc` ? `` : formulaForCalcTask(task);
+    });
+
+    function formulaForCalcTask(task) {
+      const q = task.q;
+      if (q.includes(`Meldebestand`)) return `Mindestbestand + Ø-Tagesverbrauch × Ø-Lieferzeit`;
+      if (q.includes(`Lagerzinsen`)) return `Ø Lagerbestand (in €) × Lagerzinssatz ÷ 100`;
+      if (q.includes(`Lagerzinssatz`) || q.includes(`LZS`)) return `Marktzinssatz × Ø Lagerdauer ÷ 360`;
+      if (q.includes(`Dauer`) || q.includes(`Lagerdauer`)) return `360 ÷ Umschlagshäufigkeit`;
+      if (q.includes(`Wareneinsatz`)) return `Umschlagshäufigkeit × Ø Lagerbestand`;
+      if (q.includes(`Umschlagshäufigkeit`) || q.includes(`UH`)) {
+        return task.work.startsWith(`360`) ? `360 ÷ Ø Lagerdauer` : `Jahresabsatz (bzw. Wareneinsatz) ÷ Ø Lagerbestand`;
+      }
+      if (q.includes(` in €`)) return `Ø Lagerbestand × Einstandspreis`;
+      if (task.id === `f2plb`) return `Wareneinsatz ÷ Umschlagshäufigkeit`;
+      if (task.id === `d1` || task.id === `a1p2lb` || task.id === `l3lb` || task.id === `a4p2lb`) {
+        return `(Anfangsbestand + 12 Monatsendbestände) ÷ 13`;
+      }
+      if (q.includes(`Ø LB`) || q.includes(`Ø Lagerbestand`)) return `(Anfangsbestand + Endbestand) ÷ 2`;
+      return ``;
+    }
+
+    function renderGiven(given) {
+      const rows = givenRows(given);
+      return `<div class="given"><span class="given-title">Gegeben</span><div class="given-grid">${rows.join(``)}</div></div>`;
+    }
+
+    function givenRows(given) {
+      const cleaned = String(given).trim().replace(/\.$/, ``);
+      const product = cleaned.match(/^(Produkt \d+) \((.*)\),\s*(.*)$/);
+      if (product) {
+        return [
+          givenRow(`Produkt`, product[1]),
+          ...splitGivenParts(product[2]).map(givenPartRow),
+          givenPartRow(product[3])
+        ];
+      }
+      const place = cleaned.match(/^(Bielefeld|Paderborn) \((.*)\),\s*(.*)$/);
+      if (place) {
+        return [
+          givenRow(`Filiale`, place[1]),
+          ...splitGivenParts(place[2]).map(givenPartRow),
+          givenPartRow(place[3])
+        ];
+      }
+      return cleaned.split(`;`).map(part => givenPartRow(part.trim())).filter(Boolean);
+    }
+
+    function splitGivenParts(text) {
+      return text.split(/,\s+(?=[A-Za-zÄÖÜ]|12 )/).map(part => part.trim()).filter(Boolean);
+    }
+
+    function givenPartRow(part) {
+      if (!part) return ``;
+      const monthlyNamed = part.match(/^Monatsendbestände\s+(.+)$/);
+      if (monthlyNamed && monthlyNamed[1].includes(`Jan`)) {
+        const values = [...monthlyNamed[1].matchAll(/([A-Za-zÄÖÜäöü]{3})\s+([\d.]+)/g)].map(match => ({ m: match[1], v: match[2] }));
+        return givenRow(`Monatsendbestände`, monthGrid(values));
+      }
+      const monthlyValues = part.match(/^(?:12\s+)?Monatsend(?:bestände|werte)\s+([\d/]+)$/);
+      if (monthlyValues) {
+        return givenRow(`Monatsendbestände`, monthGrid(monthlyValues[1].split(`/`).map((v, i) => ({ m: MONTHS[i], v }))));
+      }
+      const prior = part.match(/^Vorjahre UH\s+(.+)$/);
+      if (prior) return givenRow(`Vorjahre Umschlagshäufigkeit`, displayText(prior[1]));
+      const simple = displayText(part).match(/^(.+?)\s+([\d.,]+(?:\s?(?:€|%|Tage|Stück|Stk|T))?)$/);
+      if (simple) return givenRow(simple[1], displayText(simple[2]));
+      return givenRow(`Angabe`, displayText(part));
+    }
+
+    function givenRow(label, value) {
+      const isMarkup = String(value).startsWith(`<`);
+      return `<div class="given-row"><span class="given-label">${html(label)}</span><span class="given-value">${isMarkup ? value : html(value)}</span></div>`;
+    }
+
+    function monthGrid(values) {
+      return `<div class="month-grid">${values.map(item => `<span class="month-cell"><span class="month-label">${html(item.m)}</span><span class="month-value">${html(item.v)}</span></span>`).join(``)}</div>`;
+    }
+
+    function displayText(text) {
+      return String(text)
+        .replace(/\bAB\b/g, `Anfangsbestand`)
+        .replace(/\bEB\b/g, `Endbestand`)
+        .replace(/Ø\s*LB\b/g, `Ø Lagerbestand`)
+        .replace(/\bUH\b/g, `Umschlagshäufigkeit`)
+        .replace(/\bLZS\b/g, `Lagerzinssatz`)
+        .replace(/\bStk\b/g, `Stück`)
+        .replace(/(\d)\s*T\b/g, `$1 Tage`);
+    }
 
     const LAW_STATEMENTS = [
       { id: `r1`, text: `OHG ist eine Personengesellschaft`, correct: true, note: `stimmt` },
@@ -981,29 +1145,40 @@
       const cx = 128;
       const bodyY = 151;
       const eye = p.eye;
-      const leftEye = eye === `happy` ? `<path d="M93 114 Q101 121 109 114" stroke="#132036" stroke-width="5" fill="none" stroke-linecap="round"/>` : `<ellipse class="blink-dot" cx="101" cy="113" rx="7" ry="9" fill="#132036"/>`;
-      const rightEye = eye === `happy` ? `<path d="M147 114 Q155 121 163 114" stroke="#132036" stroke-width="5" fill="none" stroke-linecap="round"/>` : `<ellipse class="blink-dot" cx="155" cy="113" rx="7" ry="9" fill="#132036"/>`;
-      const sparkles = p.eye === `sparkle` ? `<circle cx="98" cy="110" r="2" fill="#fff"/><circle cx="152" cy="110" r="2" fill="#fff"/>` : ``;
-      const cheeks = p.cheek ? `<circle cx="83" cy="137" r="12" fill="#F6A6A6" opacity="${p.cheek}"/><circle cx="173" cy="137" r="12" fill="#F6A6A6" opacity="${p.cheek}"/>` : ``;
-      const crown = p.crown ? `<path d="M96 45 L110 23 L128 43 L146 23 L160 45 Z" fill="#FFD166" stroke="#A66A00" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="23" r="4" fill="#FF7B54"/><circle cx="146" cy="23" r="4" fill="#FF7B54"/>` : ``;
+      const isHappy = eye === `happy`;
+      const leftEye = isHappy
+        ? `<path d="M95 117 Q104 108 113 117" stroke="#132036" stroke-width="6" fill="none" stroke-linecap="round"/>`
+        : `<g class="blink-dot"><circle cx="104" cy="114" r="9" fill="#132036"/><circle cx="107.5" cy="110.5" r="3.2" fill="#fff"/><circle cx="100.5" cy="117.5" r="1.7" fill="#fff" opacity=".85"/></g>`;
+      const rightEye = isHappy
+        ? `<path d="M143 117 Q152 108 161 117" stroke="#132036" stroke-width="6" fill="none" stroke-linecap="round"/>`
+        : `<g class="blink-dot"><circle cx="152" cy="114" r="9" fill="#132036"/><circle cx="155.5" cy="110.5" r="3.2" fill="#fff"/><circle cx="148.5" cy="117.5" r="1.7" fill="#fff" opacity=".85"/></g>`;
+      const sparkles = eye === `sparkle` ? `<path d="M87 99 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" fill="#FFD166"/><path d="M168 95 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#FFD166"/>` : ``;
+      const cheeks = p.cheek ? `<circle cx="93" cy="134" r="9.5" fill="#FFA8A0" opacity="${p.cheek}"/><circle cx="163" cy="134" r="9.5" fill="#FFA8A0" opacity="${p.cheek}"/>` : ``;
+      const crown = p.crown ? `<g transform="translate(0,12)"><path d="M96 45 L110 23 L128 43 L146 23 L160 45 Z" fill="#FFD166" stroke="#A66A00" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="23" r="4" fill="#FF7B54"/><circle cx="146" cy="23" r="4" fill="#FF7B54"/></g>` : ``;
+      const tuft = `<path d="M119 57 Q116 45 108 41 M128 55 Q128 42 128 36 M137 57 Q140 45 148 41" stroke="#172338" stroke-width="5" fill="none" stroke-linecap="round"/>`;
       const hearts = p.hearts ? `<text x="34" y="78" font-size="24" fill="#FF7B54">♥</text><text x="202" y="88" font-size="22" fill="#FF7B54">♥</text><text x="190" y="48" font-size="16" fill="#FF7B54">♥</text>` : ``;
       return `
         <div class="penguin-wrap wobble" id="penguinTarget">
           <svg viewBox="0 0 256 280" width="100%" height="100%" role="img" aria-label="Pinguin ${html(state.penguinName)}">
             ${hearts}
-            ${crown}
             <ellipse cx="${cx}" cy="${bodyY}" rx="${p.bodyW / 2}" ry="${p.bodyH / 2}" fill="#172338"/>
             <ellipse cx="${cx}" cy="${bodyY + 20}" rx="${p.bellyW / 2}" ry="${p.bellyH / 2}" fill="#FFF9F2"/>
             <path d="M72 98 Q83 58 128 55 Q173 58 184 98" fill="#172338"/>
-            <path d="M106 128 Q128 114 150 128 Q128 145 106 128" fill="#FFB55E" stroke="#B86F24" stroke-width="3" stroke-linejoin="round"/>
+            ${p.crown ? crown : tuft}
+            <ellipse cx="128" cy="124" rx="46" ry="38" fill="#FFF9F2"/>
+            <path d="M128 84 L142 97 Q128 106 114 97 Z" fill="#172338"/>
             ${leftEye}${rightEye}${sparkles}${cheeks}
+            <path d="M117 129 Q128 123 139 129 Q134 142 128 143 Q122 142 117 129" fill="#FFB55E" stroke="#B86F24" stroke-width="3" stroke-linejoin="round"/>
             <path d="${p.smile}" stroke="#132036" stroke-width="4" fill="none" stroke-linecap="round"/>
             <path d="M57 ${p.scarf} Q126 ${p.scarf + 16} 199 ${p.scarf}" stroke="#FF7B54" stroke-width="16" fill="none" stroke-linecap="round"/>
             <path d="M174 ${p.scarf + 3} L192 ${p.scarf + 50}" stroke="#FF7B54" stroke-width="13" stroke-linecap="round"/>
+            <path d="M186 ${p.scarf + 54} l-4 10 M192 ${p.scarf + 56} l0 11 M198 ${p.scarf + 54} l4 10" stroke="#FF7B54" stroke-width="4" fill="none" stroke-linecap="round"/>
             <path d="M67 154 Q30 174 49 202" stroke="#172338" stroke-width="16" fill="none" stroke-linecap="round"/>
             <path d="M189 154 Q226 174 207 202" stroke="#172338" stroke-width="16" fill="none" stroke-linecap="round"/>
             <path d="M89 236 Q111 252 130 236" fill="#FFB55E"/>
             <path d="M126 236 Q148 252 170 236" fill="#FFB55E"/>
+            <path d="M103 240 l2 7 M112 241 l1 7" stroke="#B86F24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M143 241 l1 7 M152 240 l2 7" stroke="#B86F24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           </svg>
           <span class="mampf" id="mampf">Mampf!</span>
         </div>
@@ -1023,7 +1198,7 @@
           <div class="hero-copy">
             <div class="banner">Mündliche Prüfung: MORGEN 💪</div>
             <h1>Hey ${html(state.userName)} 💛 Joschka hat dir was gebaut.</h1>
-            <p class="lead">${html(state.penguinName)} ist sehr dünn und sehr hungrig. Jede richtige Antwort ist ein Fisch.</p>
+            <p class="lead">${html(state.penguinName)} ${[`ist sehr dünn und sehr hungrig. Jede richtige Antwort ist ein Fisch.`, `hat ein erstes Bäuchlein. Weiterfüttern!`, `ist schon richtig rundlich. Läuft bei euch.`, `ist kugelrund und selig. Fast geschafft.`, `ist maximal süß. Du übrigens auch. Morgen: machen.`][level.index]}</p>
             <div class="level-strip">
               <div class="progress-line" aria-label="Level-Fortschritt"><span style="--p:${pct}%"></span></div>
               <div class="level-meta">
@@ -1160,14 +1335,15 @@
         return;
       }
       const controls = session.result ? `` : task.type === `mc`
-        ? `<div class="choice-list">${task.choices.map(c => `<button onclick="answerCalcChoice(${JSON.stringify(c).replaceAll('"', '&quot;')})">${html(c)}</button>`).join(``)}</div>`
+        ? `<div class="choice-list">${task.choices.map(c => `<button onclick="answerCalcChoice(${JSON.stringify(c).replaceAll('"', '&quot;')})">${html(displayText(c))}</button>`).join(``)}</div>`
         : `<input id="calcInput" inputmode="decimal" autocomplete="off" placeholder="Antwort eingeben, z. B. 79,5">
            <div class="actions"><button class="coral" onclick="answerCalcNumber()">Prüfen</button></div>`;
-      const result = session.result ? resultBox(session.result.ok, session.result.text, task.work) : ``;
+      const result = session.result ? resultBox(session.result.ok, session.result.text, task.work, task) : ``;
       layout(`Rechnen`, `
         <p class="muted">${session.index + 1}/${CALC_TASKS.length} · ${html(task.block)}</p>
-        <div class="given">${html(task.given)}</div>
-        <div class="question">${html(task.q)}</div>
+        ${renderGiven(task.given)}
+        <span class="eyebrow">Gesucht</span>
+        <div class="question">${html(displayText(task.q))}</div>
         ${controls}
         ${result}
         ${session.result ? `<div class="actions"><button class="green" onclick="nextCalc()">Weiter</button><button class="secondary" onclick="renderHome()">Zurück zu Pingu</button></div>` : ``}
@@ -1195,7 +1371,7 @@
       session.answeredThisRound++;
       session.result = {
         ok,
-        text: `${ok ? `Sitzt.` : `Fast — guck dir den Rechenweg an`} Richtige Antwort: ${task.answerText}`
+        text: `${ok ? `Sitzt.` : `Fast — guck dir den Rechenweg an`} Richtige Antwort: ${displayText(task.answerText)}`
       };
       saveState();
       renderCalc();
@@ -1225,8 +1401,14 @@
       return Number(s);
     }
 
-    function resultBox(ok, text, work) {
-      return `<div class="answer-box ${ok ? `good` : ``}"><strong>${html(text)}</strong><span class="work">${html(work)}</span></div>`;
+    function resultBox(ok, text, work, task = null) {
+      let detail = `<span class="work-line">${html(work)}</span>`;
+      if (task) {
+        detail = task.type === `mc`
+          ? `<span class="work-line"><strong>Begründung:</strong> ${html(displayText(work))}</span>`
+          : `<span class="work-line"><strong>Formel:</strong> ${html(task.formula)}</span><span class="work-line"><strong>Eingesetzt:</strong> ${html(work)} = ${html(displayText(task.answerText))}</span>`;
+      }
+      return `<div class="answer-box ${ok ? `good` : ``}"><strong>${html(text)}</strong><span class="work">${detail}</span></div>`;
     }
 
     function startLaw() {
