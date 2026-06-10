@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pingu lernt mit</title>
+  <style>
+    :root {
+      --cream: #FFF9F2;
+      --ice: #CFE9F4;
+      --ice-strong: #9FD3E8;
+      --navy: #1B2A41;
+      --coral: #FF7B54;
+      --green: #3DA35D;
+      --silver: #B8C5D0;
+      --white: #FFFFFF;
+      --muted: #607086;
+      --shadow: 0 14px 34px rgba(27, 42, 65, .12);
+      --radius: 24px;
+      font-family: ui-rounded, -apple-system, "SF Pro Rounded", system-ui, sans-serif;
+      color: var(--navy);
+      background: var(--cream);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      background: var(--cream);
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 6px 18px rgba(27, 42, 65, .14);
+    }
+
+    button:active { transform: translateY(1px); }
+    button.secondary { background: var(--ice); color: var(--navy); box-shadow: none; }
+    button.coral { background: var(--coral); color: #2d160c; }
+    button.green { background: var(--green); color: var(--white); }
+    button.ghost { background: transparent; color: var(--navy); box-shadow: none; border: 2px solid rgba(27, 42, 65, .12); }
+    button.small { min-height: 44px; padding: 10px 14px; font-size: 16px; }
+    button.icon { width: 48px; min-width: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+    button[disabled] { opacity: .55; cursor: not-allowed; transform: none; }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      border: 2px solid rgba(27, 42, 65, .12);
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 17px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(255, 123, 84, .18); }
+
+    .app-shell {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 16px clamp(14px, 3vw, 28px) 28px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px clamp(14px, 3vw, 28px);
+      margin: 0 calc(clamp(14px, 3vw, 28px) * -1) 8px;
+      background: rgba(255, 249, 242, .94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(27, 42, 65, .08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 0 5px 16px rgba(27, 42, 65, .08);
+      font-weight: 850;
+      font-size: 15px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(300px, 440px);
+      gap: clamp(18px, 4vw, 36px);
+      align-items: center;
+      min-height: calc(100svh - 128px);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      line-height: 1.02;
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.08;
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      letter-spacing: 0;
+    }
+
+    p, li {
+      line-height: 1.45;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 20px;
+      max-width: 52ch;
+    }
+
+    .banner {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+      padding: 9px 14px;
+      margin: 0 0 14px;
+      border-radius: 999px;
+      background: var(--ice);
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      padding: 20px;
+      border-radius: 36px;
+      background: var(--ice);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stage:before {
+      content: "";
+      position: absolute;
+      inset: auto 9% 26px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(27, 42, 65, .10);
+      filter: blur(6px);
+    }
+
+    .penguin-wrap {
+      position: relative;
+      z-index: 2;
+      width: min(330px, 82vw);
+      aspect-ratio: 1 / 1.08;
+      display: grid;
+      place-items: center;
+    }
+
+    .penguin-wrap.wobble svg {
+      animation: wobble 2.8s ease-in-out infinite;
+      transform-origin: 50% 80%;
+    }
+
+    .penguin-wrap.feed-hop svg {
+      animation: feedHop .55s ease;
+    }
+
+    .blink-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blinkEye 4.2s infinite;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-1.2deg) translateY(0); }
+      50% { transform: rotate(1.1deg) translateY(-3px); }
+    }
+
+    @keyframes feedHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-18px) scale(1.04); }
+      70% { transform: translateY(3px) scale(1.02); }
+    }
+
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(.08); }
+    }
+
+    .mampf {
+      position: absolute;
+      top: 28%;
+      left: 55%;
+      z-index: 10;
+      opacity: 0;
+      transform: translateY(8px) rotate(-8deg);
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #2d160c;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .mampf.show {
+      animation: popText .85s ease;
+    }
+
+    @keyframes popText {
+      0% { opacity: 0; transform: translateY(8px) rotate(-8deg) scale(.9); }
+      25%, 70% { opacity: 1; transform: translateY(0) rotate(-8deg) scale(1); }
+      100% { opacity: 0; transform: translateY(-10px) rotate(-8deg) scale(.94); }
+    }
+
+    .level-strip {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+      max-width: 520px;
+    }
+
+    .progress-line {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(27, 42, 65, .10);
+    }
+
+    .progress-line span {
+      display: block;
+      height: 100%;
+      width: var(--p, 0%);
+      border-radius: inherit;
+      background: var(--coral);
+      transition: width .25s ease;
+    }
+
+    .level-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 760;
+    }
+
+    .home-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      max-width: 620px;
+    }
+
+    .tile {
+      min-height: 128px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(27, 42, 65, .05);
+      text-align: left;
+      display: grid;
+      align-content: space-between;
+      gap: 12px;
+    }
+
+    .tile strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.12;
+      margin-bottom: 6px;
+    }
+
+    .tile small {
+      color: var(--muted);
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .tile .progress-line { height: 9px; }
+
+    .quiet-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .screen-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: clamp(18px, 3vw, 26px);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .side-penguin {
+      position: sticky;
+      top: 92px;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+      padding: 18px;
+      border-radius: 28px;
+      background: var(--ice);
+    }
+
+    .side-penguin .penguin-wrap { width: 210px; }
+
+    .card-flip {
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 2px dashed rgba(27, 42, 65, .18);
+      border-radius: 28px;
+      background: #fffdf9;
+      padding: clamp(20px, 4vw, 36px);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-flip strong {
+      display: block;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .formula {
+      display: block;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .given {
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--ice);
+      font-size: 16px;
+      line-height: 1.38;
+      margin-bottom: 16px;
+    }
+
+    .question {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.13;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .answer-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 20px;
+      background: #fff6ee;
+      border: 2px solid rgba(255, 123, 84, .24);
+    }
+
+    .answer-box.good {
+      background: #effaf3;
+      border-color: rgba(61, 163, 93, .24);
+    }
+
+    .work {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight: 760;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .choice-list button {
+      border-radius: 18px;
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--ice);
+      color: var(--navy);
+      box-shadow: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tabs button.active {
+      background: var(--coral);
+      color: #2d160c;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid rgba(27, 42, 65, .10);
+      margin: 14px 0 22px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 16px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(27, 42, 65, .08);
+    }
+
+    th {
+      background: var(--ice);
+      font-weight: 900;
+    }
+
+    .message-bubble {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 24px;
+      background: var(--ice);
+      box-shadow: var(--shadow);
+    }
+
+    .message-bubble strong { display: block; margin-bottom: 5px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(27, 42, 65, .36);
+    }
+
+    .modal.show { display: grid; }
+
+    .modal-card {
+      width: min(560px, 100%);
+      max-height: min(760px, 92svh);
+      overflow: auto;
+      padding: 24px;
+      border-radius: 30px;
+      background: var(--cream);
+      box-shadow: 0 22px 70px rgba(27, 42, 65, .32);
+    }
+
+    .letter-envelope {
+      width: 190px;
+      height: 130px;
+      margin: 8px auto 18px;
+      position: relative;
+      border-radius: 16px;
+      background: var(--coral);
+      box-shadow: var(--shadow);
+      animation: envelopePulse 1.4s ease-in-out infinite;
+    }
+
+    .letter-envelope:before,
+    .letter-envelope:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 55%, 100% 0);
+      background: #ff9a7c;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .letter-envelope:after {
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      background: #f76f49;
+      border-radius: 0 0 16px 16px;
+    }
+
+    @keyframes envelopePulse {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+
+    .letter-text {
+      display: none;
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--white);
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .letter-text.open { display: block; }
+
+    #fishLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .flying-fish {
+      position: fixed;
+      left: var(--x0);
+      top: var(--y0);
+      font-size: 28px;
+      animation: flyFish .8s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+
+    @keyframes flyFish {
+      to {
+        left: var(--x1);
+        top: var(--y1);
+        transform: scale(.65) rotate(28deg);
+        opacity: .15;
+      }
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .snow {
+      position: absolute;
+      top: -12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.85);
+      animation: snowFall var(--d) linear infinite;
+      left: var(--x);
+      opacity: .75;
+    }
+
+    @keyframes snowFall {
+      to { transform: translateY(105svh) translateX(24px); }
+    }
+
+    .muted { color: var(--muted); }
+    .hidden { display: none !important; }
+    .center { text-align: center; }
+    .success { color: var(--green); font-weight: 900; }
+    .danger { color: #b94b2a; font-weight: 900; }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-bottom: 24px;
+      }
+
+      .stage { min-height: 360px; order: -1; }
+      .home-actions { grid-template-columns: 1fr; }
+      .screen-grid { grid-template-columns: 1fr; }
+      .side-penguin { position: static; }
+      .side-penguin .penguin-wrap { width: 180px; }
+      .topbar { grid-template-columns: auto 1fr auto; }
+      .brand span:last-child { display: none; }
+      .stats { justify-content: flex-end; }
+      .pill { font-size: 14px; padding: 6px 10px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 820px) {
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr 360px;
+      }
+      .stage { min-height: 330px; }
+      .penguin-wrap { width: 270px; }
+    }
+
+    @media print {
+      .topbar, .actions, .quiet-row, .side-penguin, .modal, #fishLayer, #confetti { display: none !important; }
+      body { background: #fff; }
+      .app-shell { width: 100%; padding: 0; }
+      .panel { box-shadow: none; padding: 0; }
+      .table-wrap { overflow: visible; }
+      table { min-width: 0; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div id="fishLayer"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon secondary" id="backBtn" title="Zurück">←</button>
+      <div class="stats" id="topStats"></div>
+      <button class="icon ghost" id="settingsBtn" title="Einstellungen">⚙</button>
+    </header>
+    <main id="app"></main>
+  </div>
+
+  <div class="modal" id="nameModal" aria-modal="true" role="dialog">
+    <div class="modal-card">
+      <h2>Hey Nazdar 💛</h2>
+      <p class="lead">Joschka hat dir was gebaut. Erst bekommt der Pinguin einen Namen.</p>
+      <label>Dein Name</label>
+      <input id="userNameInput" value="Nazdar" autocomplete="off">
+      <label style="display:block;margin-top:12px;">Pinguin-Name</label>
+      <input id="penguinNameInput" value="Knöpfchen" autocomplete="off">
+      <div class="actions">
+        <button class="coral" id="saveNamesBtn">Loslernen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="letterModal" aria-modal="true" role="dialog">
+    <div class="modal-card center">
+      <h2>Brief von Joschka</h2>
+      <button class="letter-envelope" id="openLetterBtn" aria-label="Brief öffnen"></button>
+      <div class="letter-text" id="letterText"></div>
+      <div class="actions" style="justify-content:center;">
+        <button class="secondary" id="closeLetterBtn">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="settingsModal" aria-modal="true" role="dialog">
+    <div class="modal-card">
+      <h2>Einstellungen</h2>
+      <p class="muted">Namen bleiben auf diesem Gerät gespeichert.</p>
+      <label>Dein Name</label>
+      <input id="settingsUserName" autocomplete="off">
+      <label style="display:block;margin-top:12px;">Pinguin-Name</label>
+      <input id="settingsPenguinName" autocomplete="off">
+      <div class="actions">
+        <button class="green" id="saveSettingsBtn">Speichern</button>
+        <button class="secondary" id="closeSettingsBtn">Schließen</button>
+      </div>
+      <button class="ghost small" id="resetBtn" style="margin-top:18px;">Neu anfangen</button>
+    </div>
+  </div>
+
+  <script>
+    const MESSAGES = [
+      `Eine Frage nach der anderen. Genau so. Ich liebe dich.`,
+      `Du schaffst das. Nicht weil's leicht ist, sondern weil du's bist. Ich liebe dich sehr.`,
+      `Kurze Erinnerung: Du bist klüger, als deine Nervosität behauptet. Ich liebe dich wirklich sehr.`,
+      `Wenn du das hier liest, hast du gerade gelernt statt gescrollt. Respekt. Ich liebe dich mehr als gestern.`,
+      `Der Pinguin glaubt an dich. Ich auch. Mehrheit. Ich liebe dich bis zum Hafen und zurück.`,
+      `Lagerzinsen sind langweilig. Du nicht. Zieh's durch. Ich liebe dich mehr als Pommes. Und das will was heißen.`,
+      `Pause machen ist erlaubt. Aufgeben nicht. Deal? Ich liebe dich so sehr, dass der Pinguin schon eifersüchtig guckt.`,
+      `Du musst nicht perfekt sein. Vorbereitet reicht. Und das bist du gleich. Ich liebe dich bis zum Mond.`,
+      `Atmen. Schultern runter. Weiter. Du machst das großartig. Ich liebe dich bis zum Mond und zurück. Zu Fuß.`,
+      `Fehler sind Futter. Der Pinguin frisst sie für dich. Ich liebe dich in allen 12 Monatsendbeständen.`,
+      `Noch eine Runde. Für den dicken Pinguin. Und für mich. Ich liebe dich unbeschränkt und gesamtschuldnerisch — frag die OHG.`,
+      `Ich wünschte, ich könnte dir jetzt einen Tee hinstellen. Stell ihn dir hin — der ist von mir. Ich liebe dich mit einer Umschlagshäufigkeit von unendlich.`,
+      `360 Tage hat das kaufmännische Jahr. Ich denk an dich an allen. Ich liebe dich quer durch jede Zeitzone.`,
+      `Entfernung heißt nur: Ich bin von weiter weg stolz. Also lauter. Ich liebe dich so laut, dass du's eigentlich hören müsstest. Horch mal.`,
+      `Ich bin stolz auf dich — schon jetzt, bevor du überhaupt fertig bist. Ich liebe dich galaktisch.`,
+      `Morgen gehst du da rein und machst das Ding. Ich liebe dich interstellar. Die NASA prüft das gerade.`,
+      `Dein Kopf kann das. Dein Herz sowieso. Beides zusammen: unschlagbar. Ich liebe dich so extrem, dass die Wissenschaft eine neue Maßeinheit braucht: 1 Nazdar.`,
+      `Stell dir vor, wie du morgen rauskommst und mir schreibst: „Lief." Ich liebe dich über alle bekannten Universen. Plus die unentdeckten.`,
+      `Egal wie's morgen läuft: Ich bin dein größter Fan. Aber es läuft gut. Ich liebe dich unendlich. Unendlich plus eins. Gewonnen.`,
+      `Letzte Runde, dann ist der Kopf voll und der Pinguin auch. Ich liebe dich für immer. Egal was morgen passiert. Für. Immer.`
+    ];
+
+    const LETTERS = {
+      1: `Hey du. Ich kann gerade nicht neben dir sitzen, also hab ich dir jemanden gebaut, der für mich mitfiebert. Er hat Hunger. Füttere ihn mit richtigen Antworten — und lass dir von ihm zeigen, was ich eh schon weiß: Du kannst das. Ich liebe dich. ❤️ Joschka`,
+      2: `Siehst du? Der Kleine kriegt schon ein Bäuchlein. Das bist alles du. Weiterfüttern — und vergiss nicht, zwischendurch Wasser zu trinken. Ich liebe dich sehr. ❤️ Joschka`,
+      3: `Halbzeit-Gefühl! Der Pinguin ist rundlich, dein Kopf ist voller als vorhin, und ich sitze hier und grinse, weil ich weiß, wie du gerade guckst, wenn du dich konzentrierst. Weiter so. Ich liebe dich riesig. ❤️ Joschka`,
+      4: `Kugelrund. KUGELRUND. Du hast aus einem zitternden Hungerhaken eine glückliche Kugel gemacht. Morgen machst du das Gleiche mit der Prüfung. Ich liebe dich kugelrund und grenzenlos. ❤️ Joschka`,
+      5: `Maximal süß — der Pinguin UND du. Es gibt nichts mehr, was dich morgen überraschen kann. Geh schlafen, wenn du das hier liest und es spät ist. Ich bin so stolz auf dich. Ich liebe dich für immer — und morgen nochmal ein bisschen mehr. ❤️ Dein Joschka`
+    };
+
+    const LEVELS = [
+      { min: 0, name: `Hungrig`, next: 12, bodyW: 92, bodyH: 172, bellyW: 44, bellyH: 94, cheek: 0, smile: `M116 170 Q128 162 140 170`, eye: `open`, scarf: 154, crown: false, hearts: false },
+      { min: 12, name: `Angefüttert`, next: 30, bodyW: 116, bodyH: 174, bellyW: 64, bellyH: 106, cheek: .55, smile: `M114 166 Q128 176 142 166`, eye: `open`, scarf: 154, crown: false, hearts: false },
+      { min: 30, name: `Rundlich`, next: 55, bodyW: 142, bodyH: 176, bellyW: 88, bellyH: 120, cheek: .8, smile: `M112 164 Q128 181 144 164`, eye: `open`, scarf: 154, crown: false, hearts: false },
+      { min: 55, name: `Kugelrund`, next: 85, bodyW: 166, bodyH: 176, bellyW: 112, bellyH: 130, cheek: 1, smile: `M114 166 Q128 184 142 166`, eye: `happy`, scarf: 154, crown: false, hearts: false },
+      { min: 85, name: `Maximal süß`, next: null, bodyW: 176, bodyH: 176, bellyW: 122, bellyH: 136, cheek: 1, smile: `M112 164 Q128 186 144 164`, eye: `sparkle`, scarf: 154, crown: true, hearts: true }
+    ];
+
+    const FORMULAS = [
+      { id: `f1`, term: `Ø Lagerbestand (Jahresinventur)`, formula: `(Anfangsbestand + Endbestand) ÷ 2`, meaning: `Wie viel durchschnittlich auf Lager liegt` },
+      { id: `f2`, term: `Ø Lagerbestand (Quartalsinventur)`, formula: `(AB + 4 Quartalsendbestände) ÷ 5`, meaning: `genauer als Jahresinventur` },
+      { id: `f3`, term: `Ø Lagerbestand (Monatsinventur)`, formula: `(AB + 12 Monatsendbestände) ÷ 13`, meaning: `genaueste der drei Varianten` },
+      { id: `f4`, term: `Umschlagshäufigkeit`, formula: `Jahresabsatz (bzw. Wareneinsatz) ÷ Ø Lagerbestand`, meaning: `Wie oft sich das Lager pro Jahr „dreht" — je höher, desto besser` },
+      { id: `f5`, term: `Ø Lagerdauer`, formula: `360 ÷ Umschlagshäufigkeit`, meaning: `Wie lange Ware durchschnittlich liegt (kaufm. Jahr = 360 Tage)` },
+      { id: `f6`, term: `Lagerzinssatz`, formula: `Marktzinssatz × Ø Lagerdauer ÷ 360`, meaning: `Zinssatz fürs im Lager gebundene Kapital während der Lagerdauer` },
+      { id: `f7`, term: `Lagerzinsen`, formula: `Ø Lagerbestand (in €) × Lagerzinssatz ÷ 100`, meaning: `Was die Kapitalbindung in Euro kostet` },
+      { id: `f8`, term: `Meldebestand (Signalzahl)`, formula: `Mindestbestand + Ø-Tagesverbrauch × Ø-Lieferzeit`, meaning: `Bei diesem Bestand muss nachbestellt werden` },
+      { id: `f9`, term: `Mindestbestand (eiserner Bestand)`, formula: `— (festgelegte Reserve)`, meaning: `Notreserve, wird normal nie angegriffen` },
+      { id: `f10`, term: `Höchstbestand`, formula: `— (festgelegte Obergrenze)`, meaning: `Mehr darf nicht lagern (Kapazität, Kosten, Verderb)` }
+    ];
+
+    const CALC_TASKS = [
+      { id: `d1`, block: `Dispositionskarte`, given: `Anfangsbestand 712; Monatsendbestände Jan 689, Feb 849, Mär 843, Apr 851, Mai 640, Jun 706, Jul 1.193, Aug 1.194, Sep 588, Okt 959, Nov 404, Dez 772; Jahresabgang gesamt 7.200; Mindestbestand 150; Ø-Tagesverbrauch 30; Ø-Lieferzeit 15 Tage.`, q: `Ø Lagerbestand (Monatsinventur)?`, answerText: `800 Stück`, values: [800], work: `(712 + 9.688) ÷ 13` },
+      { id: `d2`, block: `Dispositionskarte`, given: `Anfangsbestand 712; Monatsendbestände Jan 689, Feb 849, Mär 843, Apr 851, Mai 640, Jun 706, Jul 1.193, Aug 1.194, Sep 588, Okt 959, Nov 404, Dez 772; Jahresabgang gesamt 7.200; Mindestbestand 150; Ø-Tagesverbrauch 30; Ø-Lieferzeit 15 Tage.`, q: `Umschlagshäufigkeit?`, answerText: `9`, values: [9], work: `7.200 ÷ 800` },
+      { id: `d3`, block: `Dispositionskarte`, given: `Anfangsbestand 712; Monatsendbestände Jan 689, Feb 849, Mär 843, Apr 851, Mai 640, Jun 706, Jul 1.193, Aug 1.194, Sep 588, Okt 959, Nov 404, Dez 772; Jahresabgang gesamt 7.200; Mindestbestand 150; Ø-Tagesverbrauch 30; Ø-Lieferzeit 15 Tage.`, q: `Ø Lagerdauer?`, answerText: `40 Tage`, values: [40], work: `360 ÷ 9` },
+      { id: `d4`, block: `Dispositionskarte`, given: `Anfangsbestand 712; Monatsendbestände Jan 689, Feb 849, Mär 843, Apr 851, Mai 640, Jun 706, Jul 1.193, Aug 1.194, Sep 588, Okt 959, Nov 404, Dez 772; Jahresabgang gesamt 7.200; Mindestbestand 150; Ø-Tagesverbrauch 30; Ø-Lieferzeit 15 Tage.`, q: `Meldebestand (Signalzahl)?`, answerText: `600 Stück`, values: [600], work: `150 + 30 × 15` },
+      { id: `d5`, type: `mc`, block: `Dispositionskarte`, given: `Vorjahre UH 7,5 → 8 → 10, jetzt 9.`, q: `Wie ist das zu bewerten?`, answerText: `Verschlechterung gegenüber dem Vorjahr (10 → 9), aber besser als die beiden Jahre davor.`, choices: [`Verschlechterung gegenüber dem Vorjahr (10 → 9), aber besser als die beiden Jahre davor.`, `durchgehende Verbesserung`, `durchgehende Verschlechterung`, `keine Aussage möglich`], work: `Vorjahr 10 → jetzt 9, aber davor 7,5 → 8.` },
+
+      { id: `a1p1lb`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 1 (Einstandspreis 15,40 €, AB 120, EB 90, Absatz 840), Zinssatz 8 %.`, q: `Ø LB Produkt 1?`, answerText: `105 Stk`, values: [105], work: `(120 + 90) ÷ 2` },
+      { id: `a1p1eur`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 1 (Einstandspreis 15,40 €, AB 120, EB 90, Absatz 840), Zinssatz 8 %.`, q: `Ø LB Produkt 1 in €?`, answerText: `1.617,00 €`, values: [1617], work: `105 × 15,40 €` },
+      { id: `a1p1uh`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 1 (Einstandspreis 15,40 €, AB 120, EB 90, Absatz 840), Zinssatz 8 %.`, q: `Umschlagshäufigkeit Produkt 1?`, answerText: `8`, values: [8], work: `840 ÷ 105` },
+      { id: `a1p1dauer`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 1 (Einstandspreis 15,40 €, AB 120, EB 90, Absatz 840), Zinssatz 8 %.`, q: `Dauer Produkt 1?`, answerText: `45 Tage`, values: [45], work: `360 ÷ 8` },
+      { id: `a1p1lz`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 1 (Einstandspreis 15,40 €, AB 120, EB 90, Absatz 840), Zinssatz 8 %.`, q: `Lagerzinssatz Produkt 1?`, answerText: `1,0 %`, values: [1, 1.0], work: `8 % × 45 ÷ 360` },
+      { id: `a1p1z`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 1 (Einstandspreis 15,40 €, AB 120, EB 90, Absatz 840), Zinssatz 8 %.`, q: `Lagerzinsen Produkt 1?`, answerText: `16,17 €`, values: [16.17], work: `1.617,00 € × 1,0 % ÷ 100` },
+
+      { id: `a1p2lb`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 2 (Einstandspreis 17,20 €, AB 80, 12 Monatsendwerte 75/60/45/25/110/95/65/43/15/37/71/59, Absatz 720), Zinssatz 8 %.`, q: `Ø LB Produkt 2?`, answerText: `60 Stk`, values: [60], work: `(80 + 75 + 60 + 45 + 25 + 110 + 95 + 65 + 43 + 15 + 37 + 71 + 59) ÷ 13` },
+      { id: `a1p2eur`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 2 (Einstandspreis 17,20 €, AB 80, 12 Monatsendwerte 75/60/45/25/110/95/65/43/15/37/71/59, Absatz 720), Zinssatz 8 %.`, q: `Ø LB Produkt 2 in €?`, answerText: `1.032,00 €`, values: [1032], work: `60 × 17,20 €` },
+      { id: `a1p2uh`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 2 (Einstandspreis 17,20 €, AB 80, 12 Monatsendwerte 75/60/45/25/110/95/65/43/15/37/71/59, Absatz 720), Zinssatz 8 %.`, q: `Umschlagshäufigkeit Produkt 2?`, answerText: `12`, values: [12], work: `720 ÷ 60` },
+      { id: `a1p2dauer`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 2 (Einstandspreis 17,20 €, AB 80, 12 Monatsendwerte 75/60/45/25/110/95/65/43/15/37/71/59, Absatz 720), Zinssatz 8 %.`, q: `Dauer Produkt 2?`, answerText: `30 Tage`, values: [30], work: `360 ÷ 12` },
+      { id: `a1p2lz`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 2 (Einstandspreis 17,20 €, AB 80, 12 Monatsendwerte 75/60/45/25/110/95/65/43/15/37/71/59, Absatz 720), Zinssatz 8 %.`, q: `LZS Produkt 2?`, answerText: `0,67 % (genau 2/3 %)`, values: [0.67], work: `8 % × 30 ÷ 360` },
+      { id: `a1p2z`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 2 (Einstandspreis 17,20 €, AB 80, 12 Monatsendwerte 75/60/45/25/110/95/65/43/15/37/71/59, Absatz 720), Zinssatz 8 %.`, q: `Lagerzinsen Produkt 2?`, answerText: `6,88 €`, values: [6.88], work: `1.032,00 € × 0,67 % ÷ 100` },
+
+      { id: `a1p3lb`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 3 (Einstandspreis 14,20 €, AB 51, EB 39, Absatz 675), Zinssatz 8 %.`, q: `Ø LB Produkt 3?`, answerText: `45 Stk`, values: [45], work: `(51 + 39) ÷ 2` },
+      { id: `a1p3eur`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 3 (Einstandspreis 14,20 €, AB 51, EB 39, Absatz 675), Zinssatz 8 %.`, q: `Ø LB Produkt 3 in €?`, answerText: `639,00 €`, values: [639], work: `45 × 14,20 €` },
+      { id: `a1p3uh`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 3 (Einstandspreis 14,20 €, AB 51, EB 39, Absatz 675), Zinssatz 8 %.`, q: `Umschlagshäufigkeit Produkt 3?`, answerText: `15`, values: [15], work: `675 ÷ 45` },
+      { id: `a1p3dauer`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 3 (Einstandspreis 14,20 €, AB 51, EB 39, Absatz 675), Zinssatz 8 %.`, q: `Dauer Produkt 3?`, answerText: `24 Tage`, values: [24], work: `360 ÷ 15` },
+      { id: `a1p3lz`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 3 (Einstandspreis 14,20 €, AB 51, EB 39, Absatz 675), Zinssatz 8 %.`, q: `LZS Produkt 3?`, answerText: `0,53 %`, values: [0.53], work: `8 % × 24 ÷ 360` },
+      { id: `a1p3z`, block: `Übungsaufgaben 3.1.2.2 — Aufgabe 1`, given: `Produkt 3 (Einstandspreis 14,20 €, AB 51, EB 39, Absatz 675), Zinssatz 8 %.`, q: `Lagerzinsen Produkt 3?`, answerText: `3,41 €`, values: [3.41], work: `639,00 € × 0,53 % ÷ 100` },
+
+      { id: `f2bwe`, block: `Filialvergleich (Aufgabe 2)`, given: `Bielefeld (Ø LB 90.000 €, UH 8), Marktzins je 4 %.`, q: `Wareneinsatz Bielefeld?`, answerText: `720.000 €`, values: [720000], work: `90.000 € × 8` },
+      { id: `f2bd`, block: `Filialvergleich (Aufgabe 2)`, given: `Bielefeld (Ø LB 90.000 €, UH 8), Marktzins je 4 %.`, q: `Ø Lagerdauer Bielefeld?`, answerText: `45 Tage`, values: [45], work: `360 ÷ 8` },
+      { id: `f2blz`, block: `Filialvergleich (Aufgabe 2)`, given: `Bielefeld (Ø LB 90.000 €, UH 8), Marktzins je 4 %.`, q: `LZS Bielefeld?`, answerText: `0,5 %`, values: [0.5], work: `4 % × 45 ÷ 360` },
+      { id: `f2bz`, block: `Filialvergleich (Aufgabe 2)`, given: `Bielefeld (Ø LB 90.000 €, UH 8), Marktzins je 4 %.`, q: `Lagerzinsen Bielefeld?`, answerText: `450 €`, values: [450], work: `90.000 € × 0,5 % ÷ 100` },
+      { id: `f2puh`, block: `Filialvergleich (Aufgabe 2)`, given: `Paderborn (Wareneinsatz 600.000 €, Ø Lagerdauer 45 Tage), Marktzins je 4 %.`, q: `UH Paderborn?`, answerText: `8`, values: [8], work: `360 ÷ 45` },
+      { id: `f2plb`, block: `Filialvergleich (Aufgabe 2)`, given: `Paderborn (Wareneinsatz 600.000 €, Ø Lagerdauer 45 Tage), Marktzins je 4 %.`, q: `Ø LB Paderborn?`, answerText: `75.000 €`, values: [75000], work: `600.000 € ÷ 8` },
+      { id: `f2plz`, block: `Filialvergleich (Aufgabe 2)`, given: `Paderborn (Wareneinsatz 600.000 €, Ø Lagerdauer 45 Tage), Marktzins je 4 %.`, q: `LZS Paderborn?`, answerText: `0,5 %`, values: [0.5], work: `4 % × 45 ÷ 360` },
+      { id: `f2pz`, block: `Filialvergleich (Aufgabe 2)`, given: `Paderborn (Wareneinsatz 600.000 €, Ø Lagerdauer 45 Tage), Marktzins je 4 %.`, q: `Lagerzinsen Paderborn?`, answerText: `375 €`, values: [375], work: `75.000 € × 0,5 % ÷ 100` },
+      { id: `f2mc`, type: `mc`, block: `Filialvergleich (Aufgabe 2)`, given: `Bielefeld und Paderborn im Vergleich.`, q: `Wie ist der Filialvergleich zu bewerten?`, answerText: `Beide wirtschaften gleich effizient (UH 8, 45 Tage) — Bielefeld hat nur das größere Volumen und bindet mehr Kapital (höhere Lagerzinsen).`, choices: [`Beide wirtschaften gleich effizient (UH 8, 45 Tage) — Bielefeld hat nur das größere Volumen und bindet mehr Kapital (höhere Lagerzinsen).`], work: `Beide: UH 8 und 45 Tage.` },
+
+      { id: `l3lb`, block: `Lagerdatei (Aufgabe 3)`, given: `AB 100; Monatsendbestände 200/95/375/305/110/410/175/143/593/392/347/200; Jahresabgang 1.200.`, q: `Ø Lagerbestand auf Basis der 12 Monatsendwerte?`, answerText: `265 Stück`, values: [265], work: `(100 + 3.345) ÷ 13` },
+      { id: `l3uh`, block: `Lagerdatei (Aufgabe 3)`, given: `AB 100; Monatsendbestände 200/95/375/305/110/410/175/143/593/392/347/200; Jahresabgang 1.200.`, q: `Umschlagshäufigkeit?`, answerText: `4,53`, range: [4.52, 4.54], work: `1.200 ÷ 265` },
+      { id: `l3d`, block: `Lagerdatei (Aufgabe 3)`, given: `AB 100; Monatsendbestände 200/95/375/305/110/410/175/143/593/392/347/200; Jahresabgang 1.200.`, q: `Ø Lagerdauer?`, answerText: `79,5 Tage`, range: [79.4, 79.6], work: `360 × 265 ÷ 1.200` },
+
+      { id: `a4p1lb`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 1 (10,20 €, AB 120, EB 90, Absatz 945), Zinssatz 6 %.`, q: `Ø LB Produkt 1?`, answerText: `105 Stk`, values: [105], work: `(120 + 90) ÷ 2` },
+      { id: `a4p1eur`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 1 (10,20 €, AB 120, EB 90, Absatz 945), Zinssatz 6 %.`, q: `Ø LB Produkt 1 in €?`, answerText: `1.071,00 €`, values: [1071], work: `105 × 10,20 €` },
+      { id: `a4p1uh`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 1 (10,20 €, AB 120, EB 90, Absatz 945), Zinssatz 6 %.`, q: `UH Produkt 1?`, answerText: `9`, values: [9], work: `945 ÷ 105` },
+      { id: `a4p1d`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 1 (10,20 €, AB 120, EB 90, Absatz 945), Zinssatz 6 %.`, q: `Dauer Produkt 1?`, answerText: `40 T`, values: [40], work: `360 ÷ 9` },
+      { id: `a4p1lz`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 1 (10,20 €, AB 120, EB 90, Absatz 945), Zinssatz 6 %.`, q: `LZS Produkt 1?`, answerText: `0,67 %`, values: [0.67], work: `6 % × 40 ÷ 360` },
+      { id: `a4p1z`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 1 (10,20 €, AB 120, EB 90, Absatz 945), Zinssatz 6 %.`, q: `Lagerzinsen Produkt 1?`, answerText: `7,14 €`, values: [7.14], work: `1.071,00 € × 0,67 % ÷ 100` },
+
+      { id: `a4p2lb`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 2 (15,40 €, AB 110, Monatsendwerte 80/130/70/200/39/83/75/106/145/78/72/112, Absatz 1.200), Zinssatz 6 %.`, q: `Ø LB Produkt 2?`, answerText: `100 Stk`, values: [100], work: `(110 + 80 + 130 + 70 + 200 + 39 + 83 + 75 + 106 + 145 + 78 + 72 + 112) ÷ 13` },
+      { id: `a4p2eur`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 2 (15,40 €, AB 110, Monatsendwerte 80/130/70/200/39/83/75/106/145/78/72/112, Absatz 1.200), Zinssatz 6 %.`, q: `Ø LB Produkt 2 in €?`, answerText: `1.540,00 €`, values: [1540], work: `100 × 15,40 €` },
+      { id: `a4p2uh`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 2 (15,40 €, AB 110, Monatsendwerte 80/130/70/200/39/83/75/106/145/78/72/112, Absatz 1.200), Zinssatz 6 %.`, q: `UH Produkt 2?`, answerText: `12`, values: [12], work: `1.200 ÷ 100` },
+      { id: `a4p2d`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 2 (15,40 €, AB 110, Monatsendwerte 80/130/70/200/39/83/75/106/145/78/72/112, Absatz 1.200), Zinssatz 6 %.`, q: `Dauer Produkt 2?`, answerText: `30 T`, values: [30], work: `360 ÷ 12` },
+      { id: `a4p2lz`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 2 (15,40 €, AB 110, Monatsendwerte 80/130/70/200/39/83/75/106/145/78/72/112, Absatz 1.200), Zinssatz 6 %.`, q: `LZS Produkt 2?`, answerText: `0,5 %`, values: [0.5], work: `6 % × 30 ÷ 360` },
+      { id: `a4p2z`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 2 (15,40 €, AB 110, Monatsendwerte 80/130/70/200/39/83/75/106/145/78/72/112, Absatz 1.200), Zinssatz 6 %.`, q: `Lagerzinsen Produkt 2?`, answerText: `7,70 €`, values: [7.7], work: `1.540,00 € × 0,5 % ÷ 100` },
+
+      { id: `a4p3lb`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `Ø LB Produkt 3?`, answerText: `90 Stk`, values: [90], work: `(130 + 50) ÷ 2` },
+      { id: `a4p3eur`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `Ø LB Produkt 3 in €?`, answerText: `1.305,00 €`, values: [1305], work: `90 × 14,50 €` },
+      { id: `a4p3uh`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `UH Produkt 3?`, answerText: `14,4`, values: [14.4], work: `1.296 ÷ 90` },
+      { id: `a4p3d`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `Dauer Produkt 3?`, answerText: `25 T`, values: [25], work: `360 ÷ 14,4` },
+      { id: `a4p3lz`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `LZS Produkt 3?`, answerText: `0,42 %`, values: [0.42], work: `6 % × 25 ÷ 360` },
+      { id: `a4p3z`, block: `Übungsaufgaben Aufgabe 4`, given: `Produkt 3 (14,50 €, AB 130, EB 50, Absatz 1.296), Zinssatz 6 %.`, q: `Lagerzinsen Produkt 3?`, answerText: `5,44 €`, values: [5.44], work: `1.305,00 € × 0,42 % ÷ 100` }
+    ];
+
+    const LAW_STATEMENTS = [
+      { id: `r1`, text: `OHG ist eine Personengesellschaft`, correct: true, note: `stimmt` },
+      { id: `r2`, text: `GmbH ist eine Personengesellschaft`, correct: false, note: `GmbH ist eine Kapitalgesellschaft` },
+      { id: `r3`, text: `OHG wird im Handelsregister Abteilung B eingetragen`, correct: false, note: `OHG steht in Abteilung A (Abteilung B ist für Kapitalgesellschaften)` },
+      { id: `r4`, text: `GmbH wird in Abteilung B eingetragen`, correct: true, note: `stimmt` },
+      { id: `r5`, text: `OHG ist bei Banken beliebt, weil alle Gesellschafter für Kredite haften`, correct: true, note: `stimmt — Gesellschafter haften unbeschränkt, gesamtschuldnerisch, auch mit Privatvermögen → hohe Kreditwürdigkeit` },
+      { id: `r6`, text: `Alle OHG-Gesellschafter sind gleichberechtigt`, correct: true, note: `stimmt (grundsätzlich ist jeder zur Geschäftsführung berechtigt; der Gesellschaftsvertrag kann anderes regeln)` },
+      { id: `r7`, text: `Die GmbH ist über die Organe Geschäftsführung, Gesellschaftsversammlung und Sekretariat organisiert`, correct: false, note: `die Organe heißen Geschäftsführung, GesellschafterVERSAMMLUNG und ggf. Aufsichtsrat („Sekretariat" ist kein Organ)` },
+      { id: `r8`, text: `Zur OHG-Gründung ist kein Mindestkapital erforderlich`, correct: true, note: `stimmt` },
+      { id: `r9`, text: `Zur GmbH-Gründung ist ein Mindestkapital von 25.000 € erforderlich`, correct: true, note: `stimmt (Stammkapital; mind. 12.500 € müssen bei der Anmeldung eingezahlt sein)` },
+      { id: `r10`, text: `OHG-Gesellschafter haften auch mit ihrem Privatvermögen`, correct: true, note: `stimmt` },
+      { id: `r11`, text: `GmbH-Gesellschafter haften ausschließlich mit dem Gesellschaftsvermögen`, correct: true, note: `im Kern richtig, präziser: die GmbH haftet mit ihrem Gesellschaftsvermögen; die Gesellschafter haften nur mit ihrer Einlage, nicht privat` },
+      { id: `r12`, text: `Bei der OHG gibt es keine Buchführungspflicht`, correct: false, note: `die OHG ist Handelsgesellschaft/Kaufmann → Buchführungspflicht nach §§ 238 ff. HGB` },
+      { id: `r13`, text: `Bei der GmbH gibt es eine Buchführungspflicht`, correct: true, note: `stimmt` },
+      { id: `r14`, text: `Für die OHG-Gründung sind mindestens zwei „natürliche juristische Personen" nötig`, correct: false, note: `mindestens 2 Gesellschafter, das können natürliche ODER juristische Personen sein` },
+      { id: `r15`, text: `Eine GmbH kann auch von einer Person gegründet werden`, correct: true, note: `stimmt (Ein-Personen-GmbH)` }
+    ];
+
+    const LAW_MC = [
+      { id: `m1`, q: `Wofür steht OHG?`, answerText: `Offene Handelsgesellschaft`, choices: [`Offene Handelsgesellschaft`, `Offene Handelsgenossenschaft`, `Organisierte Handelsgesellschaft`, `Offene Haftungsgesellschaft`] },
+      { id: `m2`, q: `Welche Rechtsform ist eine Kapitalgesellschaft?`, answerText: `GmbH`, choices: [`GmbH`, `OHG`, `Personengesellschaft`, `Geschäftsführung`] },
+      { id: `m3`, q: `In welcher Handelsregister-Abteilung steht die OHG?`, answerText: `Abteilung A`, choices: [`Abteilung A`, `Abteilung B`, `GesellschafterVERSAMMLUNG`, `Sekretariat`] },
+      { id: `m4`, q: `Wie hoch ist das Stammkapital der GmbH?`, answerText: `25.000 €`, choices: [`25.000 €`, `12.500 €`, `2 Gesellschafter`, `kein Mindestkapital`] },
+      { id: `m5`, q: `Warum ist die OHG bei Banken oft kreditwürdiger?`, answerText: `unbeschränkte, gesamtschuldnerische Haftung auch mit Privatvermögen`, choices: [`unbeschränkte, gesamtschuldnerische Haftung auch mit Privatvermögen`, `Haftung nur mit Gesellschaftsvermögen`, `Buchführungspflicht`, `Gesellschafterversammlung`] }
+    ];
+
+    const ORAL = [
+      { id: `o1`, q: `Was sagt die Umschlagshäufigkeit aus?`, a: `Wie oft der durchschnittliche Lagerbestand pro Jahr verkauft und ersetzt wird: Jahresabsatz ÷ Ø Lagerbestand. Je höher, desto kürzer liegt die Ware und desto weniger Kapital ist gebunden.` },
+      { id: `o2`, q: `Wie berechnet man den Ø Lagerbestand bei Jahres- und bei Monatsinventur?`, a: `Jahresinventur: (Anfangs- + Endbestand) ÷ 2. Monatsinventur: (Anfangsbestand + 12 Monatsendbestände) ÷ 13 — genauer, weil Schwankungen einfließen.` },
+      { id: `o3`, q: `Was ist die durchschnittliche Lagerdauer und wie hängt sie mit der Umschlagshäufigkeit zusammen?`, a: `360 ÷ Umschlagshäufigkeit. Je öfter das Lager umschlägt, desto kürzer liegt die Ware.` },
+      { id: `o4`, q: `Warum berechnet man Lagerzinsen?`, a: `Im Lager liegt gebundenes Kapital, das nichts verdient. Die Lagerzinsen zeigen, was diese Kapitalbindung kostet: Lagerzinssatz = Marktzins × Lagerdauer ÷ 360, Lagerzinsen = Ø Lagerbestand in € × Lagerzinssatz ÷ 100.` },
+      { id: `o5`, q: `Erkläre den Meldebestand und rechne ihn für den Bügellenker vor.`, a: `Bei diesem Bestand muss bestellt werden, damit der Vorrat bis zur Lieferung reicht, ohne den Mindestbestand anzugreifen: Mindestbestand + Tagesverbrauch × Lieferzeit = 150 + 30 × 15 = 600 Stück.` },
+      { id: `o6`, q: `Wozu dient der Mindestbestand?`, a: `Eiserne Reserve für Notfälle wie Lieferverzug oder Mehrverbrauch — wird im Normalbetrieb nicht angegriffen.` },
+      { id: `o7`, q: `Was passiert, wenn der Lagerbestand zu hoch ist? Und zu niedrig?`, a: `Zu hoch: hohe Kapitalbindung, Lagerzinsen, Lagerkosten, Risiko von Veralten und Schwund. Zu niedrig: Fehlmengen, Produktions-/Verkaufsausfall, verärgerte Kunden.` },
+      { id: `o8`, q: `Die Umschlagshäufigkeit fiel von 10 auf 9, die Lagerdauer stieg von 36 auf 40 Tage. Bewerte das und nenne Maßnahmen.`, a: `Verschlechterung gegenüber Vorjahr: Ware liegt länger, mehr Kapital gebunden. Maßnahmen: kleinere und häufigere Bestellungen, bessere Absatzplanung, Ladenhüter abbauen, Sortiment straffen, Lieferzeiten verkürzen.` },
+      { id: `o9`, q: `Wofür steht OHG und was ist typisch?`, a: `Offene Handelsgesellschaft: Personengesellschaft, mindestens 2 Gesellschafter (natürliche oder juristische Personen), kein Mindestkapital, Handelsregister Abteilung A, alle haften unbeschränkt auch mit Privatvermögen.` },
+      { id: `o10`, q: `Was ist eine GmbH?`, a: `Gesellschaft mit beschränkter Haftung: Kapitalgesellschaft und juristische Person, 25.000 € Stammkapital (12.500 € bei Anmeldung), Handelsregister Abteilung B, Haftung beschränkt auf das Gesellschaftsvermögen, Organe: Geschäftsführung und Gesellschafterversammlung, Gründung auch durch eine Person möglich.` },
+      { id: `o11`, q: `Warum bekommen OHG-Gesellschafter oft leichter Kredit als eine GmbH?`, a: `Weil jeder Gesellschafter unbeschränkt, gesamtschuldnerisch und mit Privatvermögen haftet — die Bank hat mehr Haftungsmasse als Sicherheit.` },
+      { id: `o12`, q: `Die Cycle-Circus GmbH überlegt, zur OHG zu wechseln. Vorteile und Risiken?`, a: `Vorteile: flexibler, keine Kapitalvorschriften, schnellere Entscheidungen. Risiko: Gesellschafter haften plötzlich persönlich und unbeschränkt mit Privatvermögen — das ist der zentrale Nachteil und sollte gut überlegt sein.` },
+      { id: `o13`, q: `Wer führt bei OHG und GmbH die Geschäfte?`, a: `OHG: grundsätzlich jeder Gesellschafter allein (Vertrag kann anderes regeln). GmbH: der oder die bestellten Geschäftsführer; die Gesellschafterversammlung entscheidet über Grundsatzfragen.` },
+      { id: `o14`, q: `Wie wird der Gewinn in der OHG verteilt?`, a: `Klassische Lehrbuchregel (HGB alt): 4 % auf den Kapitalanteil, der Rest nach Köpfen — wenn der Vertrag nichts anderes regelt. (Hinweis in der Musterantwort: seit der HGB-Reform 2024 gilt gesetzlich die Verteilung nach Beteiligungsverhältnissen; im Zweifel das nehmen, was im Unterricht behandelt wurde.)` }
+    ];
+
+    const STORE = `pingu-lernt-mit-v1`;
+    const app = document.getElementById(`app`);
+    const fishLayer = document.getElementById(`fishLayer`);
+    const confetti = document.getElementById(`confetti`);
+    const ctx = confetti.getContext(`2d`);
+    let state = loadState();
+    let view = `home`;
+    let session = {};
+    let oralTimer = null;
+
+    function defaultState() {
+      return {
+        initialized: false,
+        userName: `Nazdar`,
+        penguinName: `Knöpfchen`,
+        fish: 0,
+        level: 1,
+        streak: 0,
+        messageIndex: 0,
+        progress: { formulas: [], calc: [], law: [], oral: [] },
+        ratings: { formulas: {}, oral: {} },
+        lastLetterLevel: 1
+      };
+    }
+
+    function loadState() {
+      try {
+        return { ...defaultState(), ...(JSON.parse(localStorage.getItem(STORE)) || {}) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      state.level = getLevel().index + 1;
+      localStorage.setItem(STORE, JSON.stringify(state));
+      renderTopStats();
+    }
+
+    function shuffle(items) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+
+    function getLevel() {
+      let current = LEVELS[0];
+      let index = 0;
+      LEVELS.forEach((level, i) => {
+        if (state.fish >= level.min) {
+          current = level;
+          index = i;
+        }
+      });
+      return { ...current, index };
+    }
+
+    function html(text) {
+      return String(text)
+        .replaceAll(`&`, `&amp;`)
+        .replaceAll(`<`, `&lt;`)
+        .replaceAll(`>`, `&gt;`)
+        .replaceAll(`"`, `&quot;`);
+    }
+
+    function progressPercent(done, total) {
+      if (!total) return 0;
+      return Math.min(100, Math.round((done / total) * 100));
+    }
+
+    function addUnique(list, id) {
+      if (!list.includes(id)) list.push(id);
+    }
+
+    function renderTopStats() {
+      const level = getLevel();
+      document.getElementById(`topStats`).innerHTML = `
+        <span class="pill">🐟 ${state.fish} Fische</span>
+        <span class="pill">${state.streak >= 3 ? `🔥 ×${state.streak}` : `Streak ${state.streak}`}</span>
+        <span class="pill">Stufe ${level.index + 1}: ${html(level.name)}</span>
+      `;
+    }
+
+    function penguinSvg() {
+      const p = getLevel();
+      const cx = 128;
+      const bodyY = 151;
+      const eye = p.eye;
+      const leftEye = eye === `happy` ? `<path d="M93 114 Q101 121 109 114" stroke="#132036" stroke-width="5" fill="none" stroke-linecap="round"/>` : `<ellipse class="blink-dot" cx="101" cy="113" rx="7" ry="9" fill="#132036"/>`;
+      const rightEye = eye === `happy` ? `<path d="M147 114 Q155 121 163 114" stroke="#132036" stroke-width="5" fill="none" stroke-linecap="round"/>` : `<ellipse class="blink-dot" cx="155" cy="113" rx="7" ry="9" fill="#132036"/>`;
+      const sparkles = p.eye === `sparkle` ? `<circle cx="98" cy="110" r="2" fill="#fff"/><circle cx="152" cy="110" r="2" fill="#fff"/>` : ``;
+      const cheeks = p.cheek ? `<circle cx="83" cy="137" r="12" fill="#F6A6A6" opacity="${p.cheek}"/><circle cx="173" cy="137" r="12" fill="#F6A6A6" opacity="${p.cheek}"/>` : ``;
+      const crown = p.crown ? `<path d="M96 45 L110 23 L128 43 L146 23 L160 45 Z" fill="#FFD166" stroke="#A66A00" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="23" r="4" fill="#FF7B54"/><circle cx="146" cy="23" r="4" fill="#FF7B54"/>` : ``;
+      const hearts = p.hearts ? `<text x="34" y="78" font-size="24" fill="#FF7B54">♥</text><text x="202" y="88" font-size="22" fill="#FF7B54">♥</text><text x="190" y="48" font-size="16" fill="#FF7B54">♥</text>` : ``;
+      return `
+        <div class="penguin-wrap wobble" id="penguinTarget">
+          <svg viewBox="0 0 256 280" width="100%" height="100%" role="img" aria-label="Pinguin ${html(state.penguinName)}">
+            ${hearts}
+            ${crown}
+            <ellipse cx="${cx}" cy="${bodyY}" rx="${p.bodyW / 2}" ry="${p.bodyH / 2}" fill="#172338"/>
+            <ellipse cx="${cx}" cy="${bodyY + 20}" rx="${p.bellyW / 2}" ry="${p.bellyH / 2}" fill="#FFF9F2"/>
+            <path d="M72 98 Q83 58 128 55 Q173 58 184 98" fill="#172338"/>
+            <path d="M106 128 Q128 114 150 128 Q128 145 106 128" fill="#FFB55E" stroke="#B86F24" stroke-width="3" stroke-linejoin="round"/>
+            ${leftEye}${rightEye}${sparkles}${cheeks}
+            <path d="${p.smile}" stroke="#132036" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M57 ${p.scarf} Q126 ${p.scarf + 16} 199 ${p.scarf}" stroke="#FF7B54" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <path d="M174 ${p.scarf + 3} L192 ${p.scarf + 50}" stroke="#FF7B54" stroke-width="13" stroke-linecap="round"/>
+            <path d="M67 154 Q30 174 49 202" stroke="#172338" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <path d="M189 154 Q226 174 207 202" stroke="#172338" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <path d="M89 236 Q111 252 130 236" fill="#FFB55E"/>
+            <path d="M126 236 Q148 252 170 236" fill="#FFB55E"/>
+          </svg>
+          <span class="mampf" id="mampf">Mampf!</span>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      view = `home`;
+      clearOralTimer();
+      const level = getLevel();
+      const next = level.next;
+      const base = level.min;
+      const pct = next ? progressPercent(state.fish - base, next - base) : 100;
+      app.innerHTML = `
+        <section class="hero">
+          ${snowHtml()}
+          <div class="hero-copy">
+            <div class="banner">Mündliche Prüfung: MORGEN 💪</div>
+            <h1>Hey ${html(state.userName)} 💛 Joschka hat dir was gebaut.</h1>
+            <p class="lead">${html(state.penguinName)} ist sehr dünn und sehr hungrig. Jede richtige Antwort ist ein Fisch.</p>
+            <div class="level-strip">
+              <div class="progress-line" aria-label="Level-Fortschritt"><span style="--p:${pct}%"></span></div>
+              <div class="level-meta">
+                <span>Stufe ${level.index + 1}: ${html(level.name)}</span>
+                <span>${next ? `${next - state.fish} Fische bis zur nächsten Stufe` : `Maximal süß erreicht`}</span>
+              </div>
+            </div>
+            <div class="home-actions">
+              ${tile(`Formeln`, `Flip-Karten für Lagerkennziffern`, `formulas`, state.progress.formulas.length, FORMULAS.length)}
+              ${tile(`Rechnen`, `Zahleneingabe mit Rechenweg`, `calc`, state.progress.calc.length, CALC_TASKS.length)}
+              ${tile(`Rechtsformen`, `OHG vs. GmbH`, `law`, state.progress.law.length, LAW_STATEMENTS.length + LAW_MC.length)}
+              ${tile(`Mündlich üben`, `Antworten laut sprechen`, `oral`, state.progress.oral.length, ORAL.length)}
+            </div>
+            <div class="quiet-row">
+              <button class="secondary" onclick="renderCheat()">Spickzettel</button>
+              <button class="ghost" onclick="showLetter(${level.index + 1})">Brief nochmal lesen</button>
+            </div>
+          </div>
+          <div class="stage">${penguinSvg()}</div>
+        </section>
+      `;
+    }
+
+    function tile(title, sub, target, done, total) {
+      const pct = progressPercent(done, total);
+      return `
+        <button class="tile" onclick="go('${target}')">
+          <span><strong>${html(title)}</strong><small>${html(sub)}</small></span>
+          <span>
+            <span class="progress-line"><span style="--p:${pct}%"></span></span>
+            <small>${done}/${total}</small>
+          </span>
+        </button>
+      `;
+    }
+
+    function snowHtml() {
+      return Array.from({ length: 16 }, (_, i) => `<span class="snow" style="--x:${5 + i * 6}%;--d:${9 + (i % 5) * 3}s"></span>`).join(``);
+    }
+
+    function go(target) {
+      if (target === `formulas`) startFormulas();
+      if (target === `calc`) startCalc();
+      if (target === `law`) startLaw();
+      if (target === `oral`) startOral(false);
+    }
+
+    function layout(title, body, side = true) {
+      app.innerHTML = `
+        <div class="screen-head">
+          <div>
+            <h2>${html(title)}</h2>
+          </div>
+          <button class="secondary" onclick="renderHome()">Zurück zu Pingu</button>
+        </div>
+        <section class="screen-grid">
+          <div class="panel">${body}</div>
+          ${side ? `<aside class="side-penguin">${penguinSvg()}<strong>${html(state.penguinName)}</strong><span class="muted">${state.fish} Fische</span></aside>` : ``}
+        </section>
+      `;
+    }
+
+    function startFormulas() {
+      view = `formulas`;
+      session = { queue: FORMULAS.map((_, i) => i), current: 0, flipped: false, awarded: [] };
+      renderFormula();
+    }
+
+    function renderFormula(done = false) {
+      if (session.current >= session.queue.length) {
+        const msg = nextMessage();
+        layout(`Formeln`, `
+          <h3>Sitzt.</h3>
+          <p>Der Durchlauf ist fertig. Nochmal-Karten kamen wieder dran.</p>
+          <div class="message-bubble"><strong>💌 von Joschka</strong>${html(msg)}</div>
+          <div class="actions">
+            <button class="coral" onclick="startFormulas()">Noch eine Runde</button>
+            <button class="secondary" onclick="renderHome()">Zurück zu Pingu</button>
+          </div>
+        `);
+        return;
+      }
+      const item = FORMULAS[session.queue[session.current]];
+      const body = `
+        <p class="muted">${session.current + 1}/${session.queue.length}</p>
+        <div class="card-flip" onclick="flipFormula()">
+          ${session.flipped
+            ? `<div><span class="formula">${html(item.formula)}</span><p>${html(item.meaning)}</p><p class="muted">Tappt wieder zum Begriff.</p></div>`
+            : `<div><strong>${html(item.term)}</strong><p class="muted">Tap = umdrehen</p></div>`}
+        </div>
+        <div class="actions">
+          <button class="green" onclick="rateFormula(true)">Konnte ich</button>
+          <button class="secondary" onclick="rateFormula(false)">Nochmal</button>
+        </div>
+      `;
+      layout(`Formeln`, body);
+    }
+
+    function flipFormula() {
+      session.flipped = !session.flipped;
+      renderFormula();
+    }
+
+    function rateFormula(ok) {
+      const item = FORMULAS[session.queue[session.current]];
+      state.ratings.formulas[item.id] = ok ? `Konnte ich` : `Nochmal`;
+      if (ok) {
+        addUnique(state.progress.formulas, item.id);
+        if (!session.awarded.includes(item.id)) {
+          session.awarded.push(item.id);
+          awardFish(1);
+        }
+      } else {
+        session.queue.push(session.queue[session.current]);
+        missSoft();
+      }
+      session.current++;
+      session.flipped = false;
+      saveState();
+      renderFormula();
+    }
+
+    function startCalc() {
+      view = `calc`;
+      const firstOpen = CALC_TASKS.findIndex(t => !state.progress.calc.includes(t.id));
+      session = { index: firstOpen >= 0 ? firstOpen : 0, answeredThisRound: 0, result: null };
+      renderCalc();
+    }
+
+    function renderCalc() {
+      const task = CALC_TASKS[session.index];
+      if (!task) {
+        showRoundMessage(`Rechnen`, `Alle Rechenaufgaben sind durch.`, `startCalc()`);
+        return;
+      }
+      const controls = session.result ? `` : task.type === `mc`
+        ? `<div class="choice-list">${task.choices.map(c => `<button onclick="answerCalcChoice(${JSON.stringify(c).replaceAll('"', '&quot;')})">${html(c)}</button>`).join(``)}</div>`
+        : `<input id="calcInput" inputmode="decimal" autocomplete="off" placeholder="Antwort eingeben, z. B. 79,5">
+           <div class="actions"><button class="coral" onclick="answerCalcNumber()">Prüfen</button></div>`;
+      const result = session.result ? resultBox(session.result.ok, session.result.text, task.work) : ``;
+      layout(`Rechnen`, `
+        <p class="muted">${session.index + 1}/${CALC_TASKS.length} · ${html(task.block)}</p>
+        <div class="given">${html(task.given)}</div>
+        <div class="question">${html(task.q)}</div>
+        ${controls}
+        ${result}
+        ${session.result ? `<div class="actions"><button class="green" onclick="nextCalc()">Weiter</button><button class="secondary" onclick="renderHome()">Zurück zu Pingu</button></div>` : ``}
+      `);
+      const input = document.getElementById(`calcInput`);
+      if (input) input.focus();
+    }
+
+    function answerCalcNumber() {
+      const task = CALC_TASKS[session.index];
+      const value = parseUserNumber(document.getElementById(`calcInput`).value);
+      const ok = Number.isFinite(value) && checkTaskValue(task, value);
+      finishCalcAnswer(ok);
+    }
+
+    function answerCalcChoice(choice) {
+      const task = CALC_TASKS[session.index];
+      finishCalcAnswer(choice === task.answerText);
+    }
+
+    function finishCalcAnswer(ok) {
+      const task = CALC_TASKS[session.index];
+      addUnique(state.progress.calc, task.id);
+      if (ok) awardFish(1); else missSoft();
+      session.answeredThisRound++;
+      session.result = {
+        ok,
+        text: `${ok ? `Sitzt.` : `Fast — guck dir den Rechenweg an`} Richtige Antwort: ${task.answerText}`
+      };
+      saveState();
+      renderCalc();
+    }
+
+    function nextCalc() {
+      session.result = null;
+      const nextOpen = CALC_TASKS.findIndex((t, i) => i > session.index && !state.progress.calc.includes(t.id));
+      session.index = nextOpen >= 0 ? nextOpen : session.index + 1;
+      if (session.answeredThisRound > 0 && session.answeredThisRound % 5 === 0) {
+        showRoundMessage(`Rechnen`, `Quiz-Block geschafft.`, `renderCalc()`);
+      } else {
+        renderCalc();
+      }
+    }
+
+    function checkTaskValue(task, value) {
+      if (task.range) return value >= task.range[0] && value <= task.range[1];
+      return task.values.some(v => Math.abs(value - v) <= .01);
+    }
+
+    function parseUserNumber(raw) {
+      let s = String(raw).trim().replaceAll(`€`, ``).replaceAll(`%`, ``).replace(/\s/g, ``);
+      if (!s) return NaN;
+      if (s.includes(`,`)) s = s.replace(/\./g, ``).replace(`,`, `.`);
+      else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ``);
+      return Number(s);
+    }
+
+    function resultBox(ok, text, work) {
+      return `<div class="answer-box ${ok ? `good` : ``}"><strong>${html(text)}</strong><span class="work">${html(work)}</span></div>`;
+    }
+
+    function startLaw() {
+      view = `law`;
+      session = { tab: `statements`, index: 0, result: null };
+      renderLaw();
+    }
+
+    function renderLaw() {
+      const tabs = `<div class="tabs"><button class="${session.tab === `statements` ? `active` : `secondary`}" onclick="lawTab('statements')">Wilke Willnicht</button><button class="${session.tab === `mc` ? `active` : `secondary`}" onclick="lawTab('mc')">Basics-MC</button></div>`;
+      if (session.tab === `statements`) renderLawStatement(tabs);
+      else renderLawMc(tabs);
+    }
+
+    function lawTab(tab) {
+      session.tab = tab;
+      session.index = 0;
+      session.result = null;
+      renderLaw();
+    }
+
+    function renderLawStatement(tabs) {
+      const item = LAW_STATEMENTS[session.index];
+      if (!item) {
+        showRoundMessage(`Rechtsformen`, `Wilke Willnicht ist korrigiert.`, `startLaw()`);
+        return;
+      }
+      layout(`Rechtsformen`, `
+        ${tabs}
+        <p class="muted">${session.index + 1}/${LAW_STATEMENTS.length}</p>
+        <div class="question">${html(item.text)}</div>
+        <div class="actions">
+          ${session.result ? `` : `<button class="green" onclick="answerLaw(true)">stimmt</button><button class="coral" onclick="answerLaw(false)">falsch</button>`}
+        </div>
+        ${session.result ? resultBox(session.result.ok, session.result.text, item.note) + `<div class="actions"><button class="green" onclick="nextLaw()">Weiter</button></div>` : ``}
+      `);
+    }
+
+    function answerLaw(wasCorrect) {
+      const item = LAW_STATEMENTS[session.index];
+      const ok = wasCorrect === item.correct;
+      addUnique(state.progress.law, item.id);
+      if (ok) awardFish(1); else missSoft();
+      session.result = { ok, text: ok ? `Sitzt.` : `Macht nichts. Nochmal!` };
+      saveState();
+      renderLaw();
+    }
+
+    function nextLaw() {
+      session.result = null;
+      session.index++;
+      if (session.index > 0 && session.index % 5 === 0) showRoundMessage(`Rechtsformen`, `Runde geschafft.`, `renderLaw()`);
+      else renderLaw();
+    }
+
+    function renderLawMc(tabs) {
+      const item = LAW_MC[session.index];
+      if (!item) {
+        showRoundMessage(`Rechtsformen`, `Basics-MC fertig.`, `startLaw()`);
+        return;
+      }
+      layout(`Rechtsformen`, `
+        ${tabs}
+        <p class="muted">${session.index + 1}/${LAW_MC.length}</p>
+        <div class="question">${html(item.q)}</div>
+        ${session.result ? `` : `<div class="choice-list">${item.choices.map(c => `<button onclick="answerLawMc(${JSON.stringify(c).replaceAll('"', '&quot;')})">${html(c)}</button>`).join(``)}</div>`}
+        ${session.result ? resultBox(session.result.ok, session.result.text, item.answerText) + `<div class="actions"><button class="green" onclick="nextLawMc()">Weiter</button></div>` : ``}
+      `);
+    }
+
+    function answerLawMc(choice) {
+      const item = LAW_MC[session.index];
+      const ok = choice === item.answerText;
+      addUnique(state.progress.law, item.id);
+      if (ok) awardFish(1); else missSoft();
+      session.result = { ok, text: ok ? `Sitzt.` : `Macht nichts. Nochmal!` };
+      saveState();
+      renderLaw();
+    }
+
+    function nextLawMc() {
+      session.result = null;
+      session.index++;
+      renderLaw();
+    }
+
+    function startOral(boss) {
+      view = `oral`;
+      clearOralTimer();
+      const queue = boss ? shuffle([...ORAL.keys()]).slice(0, 8) : ORAL.map((_, i) => i);
+      session = { boss, queue, current: 0, phase: `question`, seconds: 60 };
+      renderOral();
+    }
+
+    function renderOral() {
+      const idx = session.queue[session.current];
+      const item = ORAL[idx];
+      if (!item) {
+        const msg = nextMessage();
+        layout(`Mündlich üben`, `
+          <h3>${session.boss ? `Boss-Runde geschafft.` : `Session geschafft.`}</h3>
+          <div class="message-bubble"><strong>💌 von Joschka</strong>${html(msg)}</div>
+          <div class="actions">
+            <button class="coral" onclick="startOral(true)">Boss-Runde: 8 zufällige Fragen</button>
+            <button class="secondary" onclick="startOral(false)">Nochmal normal</button>
+            <button class="ghost" onclick="renderHome()">Zurück zu Pingu</button>
+          </div>
+        `);
+        return;
+      }
+      const answer = session.phase === `answer` ? `<div class="answer-box good"><strong>Musterantwort</strong><p>${html(item.a)}</p></div>` : ``;
+      const hourglass = session.phase === `speaking` ? `<div class="answer-box"><strong>Sanduhr: ${session.seconds}s</strong><span class="work">Sprich laut. Dann Musterantwort zeigen.</span></div>` : ``;
+      layout(`Mündlich üben`, `
+        <p class="muted">${session.current + 1}/${session.queue.length}${session.boss ? ` · Boss-Runde` : ``}</p>
+        <div class="question">${html(item.q)}</div>
+        ${hourglass}
+        ${answer}
+        <div class="actions">
+          ${session.phase === `question` ? `<button class="coral" onclick="startSpeaking()">Ich antworte laut</button>` : ``}
+          ${session.phase !== `answer` ? `<button class="secondary" onclick="showOralAnswer()">Musterantwort zeigen</button>` : ``}
+          ${session.phase === `answer` ? `<button class="green" onclick="rateOral('Hatte ich ✅',2)">Hatte ich ✅</button><button class="secondary" onclick="rateOral('Teilweise 🟡',1)">Teilweise 🟡</button><button class="ghost" onclick="rateOral('Nochmal üben 🔁',0)">Nochmal üben 🔁</button>` : ``}
+        </div>
+      `);
+    }
+
+    function startSpeaking() {
+      session.phase = `speaking`;
+      session.seconds = 60;
+      renderOral();
+      clearOralTimer();
+      oralTimer = setInterval(() => {
+        session.seconds--;
+        if (session.seconds <= 0) {
+          clearOralTimer();
+          showOralAnswer();
+        } else if (view === `oral` && session.phase === `speaking`) {
+          renderOral();
+        }
+      }, 1000);
+    }
+
+    function showOralAnswer() {
+      clearOralTimer();
+      session.phase = `answer`;
+      renderOral();
+    }
+
+    function rateOral(label, fish) {
+      const item = ORAL[session.queue[session.current]];
+      state.ratings.oral[item.id] = label;
+      if (fish > 0) {
+        addUnique(state.progress.oral, item.id);
+        awardFish(fish);
+      } else {
+        session.queue.push(session.queue[session.current]);
+        missSoft();
+      }
+      session.current++;
+      session.phase = `question`;
+      saveState();
+      renderOral();
+    }
+
+    function clearOralTimer() {
+      if (oralTimer) clearInterval(oralTimer);
+      oralTimer = null;
+    }
+
+    function renderCheat() {
+      view = `cheat`;
+      clearOralTimer();
+      const calcRows = CALC_TASKS.map(t => `<tr><td>${html(t.block)}</td><td>${html(t.q)}</td><td>${html(t.answerText)}</td><td>${html(t.work)}</td></tr>`).join(``);
+      const lawRows = LAW_STATEMENTS.map(s => `<tr><td>${html(s.text)}</td><td>${s.correct ? `stimmt` : `falsch`}</td><td>${html(s.note)}</td></tr>`).join(``);
+      layout(`Spickzettel`, `
+        <h3>Formeln</h3>
+        ${table([`Begriff`, `Formel`, `Bedeutung`], FORMULAS.map(f => [f.term, f.formula, f.meaning]))}
+        <h3>Dispositionskarte, Aufgabe 1–4, Filialvergleich, Lagerdatei</h3>
+        <div class="table-wrap"><table><thead><tr><th>Block</th><th>Frage</th><th>Lösung</th><th>Rechenweg</th></tr></thead><tbody>${calcRows}</tbody></table></div>
+        <h3>Rechtsformen-Korrekturtabelle</h3>
+        <div class="table-wrap"><table><thead><tr><th>Aussage</th><th>Wertung</th><th>Korrektur / Hinweis</th></tr></thead><tbody>${lawRows}</tbody></table></div>
+      `, false);
+    }
+
+    function table(headers, rows) {
+      return `<div class="table-wrap"><table><thead><tr>${headers.map(h => `<th>${html(h)}</th>`).join(``)}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${html(cell)}</td>`).join(``)}</tr>`).join(``)}</tbody></table></div>`;
+    }
+
+    function awardFish(amount) {
+      const oldLevel = getLevel().index + 1;
+      state.fish += amount;
+      state.streak += 1;
+      const newLevel = getLevel().index + 1;
+      saveState();
+      flyFish(amount);
+      hopPenguin();
+      setTimeout(hopPenguin, 30);
+      if (newLevel > oldLevel) {
+        setTimeout(() => {
+          fireConfetti();
+          showLetter(newLevel);
+        }, 550);
+      }
+    }
+
+    function missSoft() {
+      state.streak = 0;
+      saveState();
+      const target = document.getElementById(`mampf`);
+      if (target) {
+        target.textContent = `Macht nichts. Nochmal!`;
+        target.classList.remove(`show`);
+        void target.offsetWidth;
+        target.classList.add(`show`);
+      }
+    }
+
+    function flyFish(amount) {
+      const target = document.getElementById(`penguinTarget`);
+      const rect = target ? target.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 80, height: 80 };
+      for (let i = 0; i < amount; i++) {
+        const fish = document.createElement(`span`);
+        fish.className = `flying-fish`;
+        fish.textContent = `🐟`;
+        fish.style.setProperty(`--x0`, `${innerWidth - 70 - i * 18}px`);
+        fish.style.setProperty(`--y0`, `${80 + i * 30}px`);
+        fish.style.setProperty(`--x1`, `${rect.left + rect.width * .58}px`);
+        fish.style.setProperty(`--y1`, `${rect.top + rect.height * .38}px`);
+        fishLayer.appendChild(fish);
+        setTimeout(() => fish.remove(), 900);
+      }
+    }
+
+    function hopPenguin() {
+      const target = document.getElementById(`penguinTarget`);
+      const text = document.getElementById(`mampf`);
+      if (target) {
+        target.classList.remove(`feed-hop`);
+        void target.offsetWidth;
+        target.classList.add(`feed-hop`);
+      }
+      if (text) {
+        text.textContent = `Mampf!`;
+        text.classList.remove(`show`);
+        void text.offsetWidth;
+        text.classList.add(`show`);
+      }
+    }
+
+    function fireConfetti() {
+      resizeConfetti();
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * confetti.width,
+        y: -20 - Math.random() * confetti.height * .3,
+        vx: -1.5 + Math.random() * 3,
+        vy: 2 + Math.random() * 4,
+        size: 5 + Math.random() * 7,
+        color: [`#FF7B54`, `#3DA35D`, `#9FD3E8`, `#FFD166`, `#B8C5D0`][Math.floor(Math.random() * 5)],
+        life: 90 + Math.random() * 40
+      }));
+      let frame = 0;
+      function draw() {
+        frame++;
+        ctx.clearRect(0, 0, confetti.width, confetti.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += .035;
+          p.life--;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.size, p.size * .65);
+        });
+        if (frame < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, confetti.width, confetti.height);
+      }
+      draw();
+    }
+
+    function resizeConfetti() {
+      confetti.width = Math.floor(innerWidth * devicePixelRatio);
+      confetti.height = Math.floor(innerHeight * devicePixelRatio);
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+
+    function nextMessage() {
+      const msg = MESSAGES[state.messageIndex % MESSAGES.length];
+      state.messageIndex = (state.messageIndex + 1) % MESSAGES.length;
+      saveState();
+      return msg;
+    }
+
+    function showRoundMessage(title, text, nextCall) {
+      const msg = nextMessage();
+      layout(title, `
+        <h3>${html(text)}</h3>
+        <div class="message-bubble"><strong>💌 von Joschka</strong>${html(msg)}</div>
+        <div class="actions">
+          <button class="coral" onclick="${nextCall}">Weiter</button>
+          <button class="secondary" onclick="renderHome()">Zurück zu Pingu</button>
+        </div>
+      `);
+    }
+
+    function showLetter(level) {
+      document.getElementById(`letterText`).textContent = LETTERS[level] || LETTERS[1];
+      document.getElementById(`letterText`).classList.remove(`open`);
+      document.getElementById(`letterModal`).classList.add(`show`);
+      state.lastLetterLevel = level;
+      saveState();
+    }
+
+    document.getElementById(`openLetterBtn`).addEventListener(`click`, () => {
+      document.getElementById(`letterText`).classList.add(`open`);
+    });
+
+    document.getElementById(`closeLetterBtn`).addEventListener(`click`, () => {
+      document.getElementById(`letterModal`).classList.remove(`show`);
+    });
+
+    document.getElementById(`settingsBtn`).addEventListener(`click`, () => {
+      document.getElementById(`settingsUserName`).value = state.userName;
+      document.getElementById(`settingsPenguinName`).value = state.penguinName;
+      document.getElementById(`settingsModal`).classList.add(`show`);
+    });
+
+    document.getElementById(`closeSettingsBtn`).addEventListener(`click`, () => {
+      document.getElementById(`settingsModal`).classList.remove(`show`);
+    });
+
+    document.getElementById(`saveSettingsBtn`).addEventListener(`click`, () => {
+      state.userName = document.getElementById(`settingsUserName`).value.trim() || `Nazdar`;
+      state.penguinName = document.getElementById(`settingsPenguinName`).value.trim() || `Knöpfchen`;
+      saveState();
+      document.getElementById(`settingsModal`).classList.remove(`show`);
+      rerender();
+    });
+
+    document.getElementById(`resetBtn`).addEventListener(`click`, () => {
+      if (confirm(`Wirklich neu anfangen? Fortschritt, Fische und Namen werden gelöscht.`)) {
+        localStorage.removeItem(STORE);
+        state = defaultState();
+        location.reload();
+      }
+    });
+
+    document.getElementById(`saveNamesBtn`).addEventListener(`click`, () => {
+      state.userName = document.getElementById(`userNameInput`).value.trim() || `Nazdar`;
+      state.penguinName = document.getElementById(`penguinNameInput`).value.trim() || `Knöpfchen`;
+      state.initialized = true;
+      saveState();
+      document.getElementById(`nameModal`).classList.remove(`show`);
+      renderHome();
+      showLetter(1);
+    });
+
+    document.getElementById(`backBtn`).addEventListener(`click`, () => {
+      if (view === `home`) return;
+      renderHome();
+    });
+
+    function rerender() {
+      if (view === `home`) renderHome();
+      else if (view === `formulas`) renderFormula();
+      else if (view === `calc`) renderCalc();
+      else if (view === `law`) renderLaw();
+      else if (view === `oral`) renderOral();
+      else if (view === `cheat`) renderCheat();
+    }
+
+    window.addEventListener(`resize`, resizeConfetti);
+
+    resizeConfetti();
+    renderTopStats();
+    renderHome();
+    if (!state.initialized) document.getElementById(`nameModal`).classList.add(`show`);
+  </script>
+</body>
+</html>
